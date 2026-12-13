@@ -142,6 +142,26 @@
   .fact b{display:block;color:var(--ink);font-size:1.02rem;font-weight:800;letter-spacing:.02em}
   .fact span{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;margin-top:5px}
 
+  /* ---------- rowing to Shanghai ---------- */
+  .row-card{
+    margin-top:48px;border:1px solid var(--line);border-radius:24px;background:var(--panel);
+    padding:36px 36px 40px;box-shadow:0 0 60px rgba(46,107,255,.10);
+  }
+  .row-card h3{margin:10px 0 12px;font-size:clamp(1.5rem,3.4vw,2.1rem)}
+  .row-card p{color:var(--body);max-width:72ch}
+  .row-bars{margin-top:26px;display:grid;gap:18px}
+  .row-line{display:grid;gap:6px}
+  .row-line .row-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink);font-weight:700}
+  .row-line .row-head span{color:var(--muted);font-weight:600}
+  .row-track{height:14px;border-radius:999px;background:rgba(110,165,255,.12);border:1px solid var(--line-soft);overflow:hidden}
+  .row-fill{height:100%;border-radius:999px;background:var(--blue-sweep)}
+  .row-fill.gayle{background:linear-gradient(92deg,#f2b04a,#e2703a)}
+  .row-miles{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  .row-miles span{border:1px solid var(--line-soft);border-radius:999px;padding:7px 13px;font-size:.82rem;color:var(--body)}
+  .row-miles span b{color:var(--ink)}
+  .row-next{margin-top:20px;padding:16px 18px;border:1px dashed var(--line);border-radius:16px;background:rgba(110,165,255,.05)}
+  .row-next b{color:var(--ink)}
+
   /* ---------- gift song player ---------- */
   .gift{
     margin-top:48px;border:1px solid var(--line);border-radius:24px;background:var(--panel);
@@ -462,6 +482,48 @@
         <div class="fact" role="listitem"><b>Schema Sense Studio LLC</b><span>Idaho LLC &middot; Filed Jan 2026</span></div>
         <div class="fact" role="listitem"><b>One founder, one workshop</b><span>Designed &amp; built by hand</span></div>
         <div class="fact" role="listitem"><b>Apps + books + music + games + maker work</b><span>Digital and hands-on, one studio</span></div>
+      </div>
+
+      <!-- Rowing to Shanghai -->
+      <div class="row-card rv">
+        <p class="label">The home crew challenge</p>
+        <h3>Rowing to Shanghai</h3>
+        <p>
+          Gayle and Bryon have a new rowing machine at home in Emmett, and a big, friendly target:
+          row the distance to <strong>Shanghai, China</strong>, about <strong>9,801 km (6,090 miles)</strong>
+          of water, one workout at a time. Rowing sits in their top priorities, alongside their daily
+          calisthenics. They share one machine and take turns (its Bluetooth talks to one phone at a
+          time, so Gayle tracks her rows on her phone and Bryon reports his), and every meter either
+          of them rows counts. It is a race, and it is also a team crossing: who gets furthest, and
+          how fast do they reach Shanghai together?
+        </p>
+        <div class="row-bars">
+          <div class="row-line">
+            <div class="row-head"><b>Gayle</b><span>0 km rowed</span></div>
+            <div class="row-track"><div class="row-fill gayle" style="width:0%"></div></div>
+          </div>
+          <div class="row-line">
+            <div class="row-head"><b>Bryon</b><span>0 km rowed</span></div>
+            <div class="row-track"><div class="row-fill" style="width:0%"></div></div>
+          </div>
+          <div class="row-line">
+            <div class="row-head"><b>Together to Shanghai</b><span>0 of 9,801 km</span></div>
+            <div class="row-track"><div class="row-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="row-next">
+          <b>Next milestone: the first 10 km.</b> The challenge started December 11, 2026, the day the
+          rower arrived. Scores stand at the starting line, tied at zero, awaiting the first reported rows.
+          Totals are updated here as Gayle and Bryon report them.
+        </div>
+        <div class="row-miles">
+          <span><b>10 km</b> First 10K</span>
+          <span><b>100 km</b> Century</span>
+          <span><b>500 km</b> Open water</span>
+          <span><b>1,000 km</b> Deep Pacific</span>
+          <span><b>5,000 km</b> Halfway there</span>
+          <span><b>9,801 km</b> Shanghai</span>
+        </div>
       </div>
 
       <!-- Gift song for visitors -->
