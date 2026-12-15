@@ -550,10 +550,10 @@
             </div>
           </div>
         </details>
-        <div class="row-river" role="img" aria-label="Map of the rowing route: from the Washington Avenue bridge in Emmett, down the Payette River past Letha and Payette to the Snake River, then the Columbia River, across the Pacific Ocean to Shanghai. Gayle's boat is slightly ahead of Bryon's on the Payette.">
-          <svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <div class="row-river" role="img" aria-label="Map of the rowing route with north up: from the Washington Avenue bridge in Emmett on the right, west down the Payette River past Letha and Payette to the Snake River, north up the Snake, then west down the Columbia River and across the Pacific Ocean to Shanghai on the left. Gayle's boat is ahead of Bryon's on the Payette, further west.">
+          <svg viewBox="0 0 960 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="riverGrad" x1="1" y1="0" x2="0" y2="0">
                 <stop offset="0" stop-color="#a8e10c"/>
                 <stop offset=".22" stop-color="#4ade3a"/>
                 <stop offset=".42" stop-color="#17c3a5"/>
@@ -561,7 +561,7 @@
                 <stop offset=".8" stop-color="#2e6bff"/>
                 <stop offset="1" stop-color="#7c3aed"/>
               </linearGradient>
-              <linearGradient id="riverWater" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="riverWater" x1="1" y1="0" x2="0" y2="0">
                 <stop offset="0" stop-color="#17c3a5"/>
                 <stop offset=".45" stop-color="#1fb6e8"/>
                 <stop offset=".75" stop-color="#2e6bff"/>
@@ -569,62 +569,70 @@
               </linearGradient>
             </defs>
 
+            <!-- north arrow: north is up, the journey runs west, right to left -->
+            <g stroke="#b7c2d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M928 58 V36"/>
+              <path d="M921 43 L928 31 L935 43"/>
+            </g>
+            <text x="928" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#f4f7ff">N</text>
+
             <!-- soft glow under the river -->
-            <path d="M36 178 C140 140 200 210 300 172 C400 134 460 196 560 158 C660 120 720 176 812 140 C860 121 895 108 928 92"
+            <path d="M905 215 C862 206 838 207 795 205 C745 200 700 192 655 185 C628 181 606 179 592 171 C574 146 556 108 550 76 C505 60 430 57 360 60 C295 63 238 68 192 76 C152 83 102 90 64 93"
                   fill="none" stroke="#2e6bff" stroke-width="15" stroke-linecap="round" opacity=".14"/>
-            <!-- the river -->
-            <path d="M36 178 C140 140 200 210 300 172 C400 134 460 196 560 158 C660 120 720 176 812 140 C860 121 895 108 928 92"
+            <!-- the river: Emmett at the right, west down the Payette, north up the Snake, west down the Columbia, across the Pacific to Shanghai at the left -->
+            <path d="M905 215 C862 206 838 207 795 205 C745 200 700 192 655 185 C628 181 606 179 592 171 C574 146 556 108 550 76 C505 60 430 57 360 60 C295 63 238 68 192 76 C152 83 102 90 64 93"
                   fill="none" stroke="url(#riverWater)" stroke-width="5.5" stroke-linecap="round"/>
             <!-- gentle wave strokes on the ocean stretch -->
             <g fill="none" stroke="#8ec9ff" stroke-width="2" stroke-linecap="round" opacity=".35">
-              <path d="M600 196 q14 -8 28 0 q14 8 28 0"/>
-              <path d="M700 118 q14 -8 28 0 q14 8 28 0"/>
-              <path d="M770 196 q14 -8 28 0 q14 8 28 0"/>
+              <path d="M92 128 q14 -8 28 0 q14 8 28 0"/>
+              <path d="M140 148 q14 -8 28 0 q14 8 28 0"/>
+              <path d="M205 112 q14 -8 28 0 q14 8 28 0"/>
             </g>
 
             <!-- put-in bridge at Emmett -->
             <g stroke="#8b99b5" stroke-width="2.4" stroke-linecap="round">
-              <path d="M14 158 L58 166" fill="none"/>
-              <path d="M22 160 v14 M50 165 v13" fill="none"/>
+              <path d="M883 199 L927 207" fill="none"/>
+              <path d="M891 201 v13 M919 206 v12" fill="none"/>
             </g>
 
             <!-- markers -->
             <g fill="#08111f" stroke="#8ec9ff" stroke-width="2">
-              <circle cx="36" cy="178" r="4.5"/>
-              <circle cx="128" cy="159" r="4"/>
-              <circle cx="215" cy="184" r="4"/>
-              <circle cx="300" cy="172" r="4"/>
-              <circle cx="470" cy="172" r="4"/>
-              <circle cx="660" cy="141" r="4"/>
+              <circle cx="905" cy="215" r="4.5"/>
+              <circle cx="795" cy="205" r="4"/>
+              <circle cx="655" cy="185" r="4"/>
+              <circle cx="592" cy="171" r="4"/>
+              <circle cx="360" cy="60" r="4"/>
+              <circle cx="192" cy="76" r="4"/>
             </g>
             <!-- Shanghai star -->
-            <path d="M928 78 l3.4 7.4 8.1 1 -5.9 5.6 1.5 8 -7.1 -3.9 -7.1 3.9 1.5 -8 -5.9 -5.6 8.1 -1 Z" fill="url(#riverGrad)"/>
+            <path d="M58 79 l3.4 7.4 8.1 1 -5.9 5.6 1.5 8 -7.1 -3.9 -7.1 3.9 1.5 -8 -5.9 -5.6 8.1 -1 Z" fill="url(#riverGrad)"/>
 
             <!-- marker labels -->
             <g font-size="13" fill="#b7c2d8">
-              <text x="30" y="218" font-weight="700" fill="#f4f7ff">Emmett</text>
-              <text x="30" y="235" font-size="10.5" fill="#8b99b5">Washington Ave bridge, put-in</text>
-              <text x="128" y="126" text-anchor="middle" font-weight="600">Letha</text>
-              <text x="215" y="214" text-anchor="middle" font-weight="600">Payette</text>
-              <text x="300" y="150" text-anchor="middle" font-weight="600">Snake River confluence</text>
-              <text x="470" y="202" text-anchor="middle" font-weight="600">Columbia River</text>
-              <text x="660" y="112" text-anchor="middle" font-weight="600">Pacific Ocean</text>
-              <text x="922" y="58" text-anchor="end" font-size="16" font-weight="800" fill="#f4f7ff">Shanghai</text>
+              <text x="58" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#f4f7ff">Shanghai</text>
+              <text x="192" y="108" text-anchor="middle" font-weight="600">Pacific Ocean</text>
+              <text x="360" y="90" text-anchor="middle" font-weight="600">Columbia River</text>
+              <text x="532" y="120" text-anchor="end" font-size="11.5" fill="#8b99b5">Snake River</text>
+              <text x="590" y="203" text-anchor="middle" font-weight="600">Snake River confluence</text>
+              <text x="655" y="158" text-anchor="middle" font-weight="600">Payette</text>
+              <text x="795" y="234" text-anchor="middle" font-weight="600">Letha</text>
+              <text x="905" y="184" text-anchor="middle" font-weight="700" fill="#f4f7ff">Emmett</text>
+              <text x="945" y="265" text-anchor="end" font-size="10.5" fill="#8b99b5">Washington Ave bridge, put-in</text>
             </g>
 
-            <!-- Bryon's boat: 3.73 mi along the Emmett to Letha stretch -->
-            <g transform="translate(76 167)">
-              <path d="M-15 2 Q0 10 15 2 L11 -4 L-11 -4 Z" fill="#3d94f5"/>
-              <circle cx="-2" cy="-9" r="3.4" fill="#8ec9ff"/>
-              <path d="M-2 -6 L7 1 M-2 -6 L-12 0" stroke="#8ec9ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <text x="-4" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#8ec9ff">Bryon</text>
-            </g>
-            <!-- Gayle's boat: 5.27 mi along the Emmett to Letha stretch, slightly ahead -->
-            <g transform="translate(94 157)">
+            <!-- Gayle's boat: 5.27 mi along the Emmett to Letha stretch, downstream (west) of Bryon's -->
+            <g transform="translate(838 201)">
               <path d="M-15 2 Q0 10 15 2 L11 -4 L-11 -4 Z" fill="#e2703a"/>
               <circle cx="-2" cy="-9" r="3.4" fill="#f2b04a"/>
               <path d="M-2 -6 L7 1 M-2 -6 L-12 0" stroke="#f2b04a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
               <text x="-18" y="-20" text-anchor="middle" font-size="12" font-weight="700" fill="#f2b04a">Gayle</text>
+            </g>
+            <!-- Bryon's boat: 3.73 mi along the Emmett to Letha stretch -->
+            <g transform="translate(857 214)">
+              <path d="M-15 2 Q0 10 15 2 L11 -4 L-11 -4 Z" fill="#3d94f5"/>
+              <circle cx="-2" cy="-9" r="3.4" fill="#8ec9ff"/>
+              <path d="M-2 -6 L7 1 M-2 -6 L-12 0" stroke="#8ec9ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <text x="-4" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#8ec9ff">Bryon</text>
             </g>
           </svg>
           <p class="row-river-cap">The route at a glance: three rivers and an ocean. Both boats are still on the Payette, with Gayle a little ahead.</p>
@@ -648,7 +656,7 @@
           Payette, and Bryon has 4.9 more miles to Letha on the Payette. Next milestone: the 100 km
           Century mark, with 85.52 km to go. Totals are updated here as Gayle and Bryon report them.
         </div>
-        <p class="row-updated">Standings last updated Dec 14, 2026, 8:37 PM MST</p>
+        <p class="row-updated">Standings last updated Dec 14, 2026, 8:44 PM MST</p>
       </div>
 
       <!-- Gift song for visitors -->
