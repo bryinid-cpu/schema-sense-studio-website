@@ -186,6 +186,21 @@
   .row-river svg{width:100%;height:auto;display:block}
   .row-river text{font-family:var(--font)}
   .row-river-cap{margin:10px 4px 4px;font-size:.85rem;color:var(--muted);text-align:center}
+  .row-gmap{
+    margin-top:22px;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(23,195,165,.06),rgba(46,107,255,.05) 55%,rgba(124,58,237,.05));
+  }
+  .row-gmap iframe{width:100%;height:240px;display:block;border:0;background:#0a1526}
+  .row-gmap-link{
+    display:flex;align-items:center;gap:10px;padding:13px 18px;
+    border-top:1px solid var(--line-soft);background:rgba(110,165,255,.06);
+    color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none;
+    transition:background .15s ease;
+  }
+  .row-gmap-link:hover{background:rgba(110,165,255,.13)}
+  .row-gmap-link svg{flex:none}
+  .row-gmap-link .go{margin-left:auto;color:var(--ice);font-weight:800}
+  .row-gmap-cap{margin:10px 4px 4px;font-size:.85rem;color:var(--muted);text-align:center}
 
   /* ---------- gift song player ---------- */
   .gift{
@@ -662,6 +677,17 @@
           Payette, and Bryon has 2.3 more miles to Letha on the Payette. Next milestone: the 100 km
           Century mark, with 74.76 km to go. Totals are updated here as Gayle and Bryon report them.
         </div>
+        <div class="row-gmap">
+          <iframe title="Google Map showing where the boats are now on the Payette River"
+                  src="https://maps.google.com/maps?q=43.896,-116.639&z=12&output=embed"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="row-gmap-link" href="https://www.google.com/maps?q=43.907,-116.676" target="_blank" rel="noopener">
+            <svg width="15" height="20" viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 0C3.4 0 0 3.3 0 7.4 0 12.4 7.5 20 7.5 20s7.5-7.6 7.5-12.6C15 3.3 11.6 0 7.5 0zm0 10.2a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z" fill="#e2703a"/></svg>
+            <span>See where the boats are on Google Maps</span>
+            <span class="go" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <p class="row-gmap-cap">Where the boats are now: on the Payette River, Gayle just past Letha, Bryon coming up behind her.</p>
         <p class="row-updated">Standings last updated Dec 16, 2026, 12:53 PM MST</p>
       </div>
 
