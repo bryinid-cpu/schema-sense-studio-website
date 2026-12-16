@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo Narrow:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{
     color-scheme: dark;
@@ -178,29 +179,46 @@
   .row-more .row-story{margin-top:18px;display:grid;gap:14px}
   .row-more .row-story p{margin:0}
   .row-more .row-miles{margin-top:4px}
-  .row-river{
+  /* race map: one interactive Leaflet map (route, milestones, boats) */
+  .row-mapwrap{
     margin-top:26px;border:1px solid var(--line-soft);border-radius:18px;
     background:linear-gradient(180deg,rgba(23,195,165,.06),rgba(46,107,255,.05) 55%,rgba(124,58,237,.05));
-    padding:14px 10px 6px;
+    padding:14px 10px 8px;
   }
-  .row-river svg{width:100%;height:auto;display:block}
-  .row-river text{font-family:var(--font)}
-  .row-river-cap{margin:10px 4px 4px;font-size:.85rem;color:var(--muted);text-align:center}
-  .row-gmap{
-    margin-top:22px;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(23,195,165,.06),rgba(46,107,255,.05) 55%,rgba(124,58,237,.05));
+  #raceMap{height:360px;border-radius:12px;border:1px solid var(--line-soft);background:#0a1526;z-index:0}
+  .row-map-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 4px 2px}
+  .row-map-btn{
+    cursor:pointer;font-family:var(--font);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(110,165,255,.06);transition:background .15s ease,transform .15s ease;
   }
-  .row-gmap iframe{width:100%;height:240px;display:block;border:0;background:#0a1526}
-  .row-gmap-link{
-    display:flex;align-items:center;gap:10px;padding:13px 18px;
-    border-top:1px solid var(--line-soft);background:rgba(110,165,255,.06);
-    color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none;
-    transition:background .15s ease;
+  .row-map-btn:hover{background:rgba(110,165,255,.13);transform:translateY(-1px)}
+  .row-map-link{margin:10px 4px 0;font-size:.92rem;text-align:center}
+  .row-map-link a{color:var(--ice);font-weight:700;text-decoration:none}
+  .row-map-link a:hover{text-decoration:underline}
+  .row-map-cap{margin:8px 4px 4px;font-size:.85rem;color:var(--muted);text-align:center}
+  /* Leaflet pieces restyled to match the card */
+  #raceMap .leaflet-popup-content-wrapper{background:#0d1830;color:#e8eefc;border:1px solid rgba(110,165,255,.35);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  #raceMap .leaflet-popup-tip{background:#0d1830}
+  #raceMap .leaflet-popup-content{font-family:var(--font);font-size:.88rem;line-height:1.45;margin:12px 16px}
+  #raceMap .leaflet-popup-content b{color:#fff}
+  #raceMap .leaflet-bar a{background:#0d1830;color:#e8eefc;border-color:rgba(110,165,255,.3)}
+  #raceMap .leaflet-control-attribution{background:rgba(8,17,31,.75);color:#5f7089;font-size:9.5px}
+  #raceMap .leaflet-control-attribution a{color:#7d90ab}
+  #raceMap .boat-icon,#raceMap .ms-icon{background:none;border:none}
+  .boat-tag{
+    display:flex;align-items:center;gap:6px;white-space:nowrap;transform:translate(-50%,-150%);
+    background:rgba(8,17,31,.9);border:1.5px solid #8ec9ff;border-radius:999px;
+    padding:4px 11px 4px 8px;font-family:var(--font);font-weight:800;font-size:.8rem;color:#f4f7ff;
+    box-shadow:0 3px 12px rgba(0,0,0,.45);
   }
-  .row-gmap-link:hover{background:rgba(110,165,255,.13)}
-  .row-gmap-link svg{flex:none}
-  .row-gmap-link .go{margin-left:auto;color:var(--ice);font-weight:800}
-  .row-gmap-cap{margin:10px 4px 4px;font-size:.85rem;color:var(--muted);text-align:center}
+  .boat-tag i{width:9px;height:9px;border-radius:50%;background:#3d94f5;flex:none}
+  .boat-tag.gayle{border-color:#e2703a}
+  .boat-tag.gayle i{background:#f2b04a}
+  .ms-star{
+    transform:translate(-50%,-50%);font-size:21px;line-height:1;color:#a8e10c;text-align:center;
+    text-shadow:0 0 9px rgba(168,225,12,.75),0 1px 3px rgba(0,0,0,.7);
+  }
 
   /* ---------- gift song player ---------- */
   .gift{
@@ -566,98 +584,186 @@
             </div>
           </div>
         </details>
-        <div class="row-river" role="img" aria-label="Map of the rowing route with north up: from the Washington Avenue bridge in Emmett on the right, west down the Payette River past Letha and Payette to the Snake River, north up the Snake, then west down the Columbia River and across the Pacific Ocean, past Honolulu and Tokyo, to Shanghai on the left. Gayle's boat is ahead of Bryon's on the Payette, further west.">
-          <svg viewBox="0 0 960 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="riverGrad" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0" stop-color="#a8e10c"/>
-                <stop offset=".22" stop-color="#4ade3a"/>
-                <stop offset=".42" stop-color="#17c3a5"/>
-                <stop offset=".6" stop-color="#1fb6e8"/>
-                <stop offset=".8" stop-color="#2e6bff"/>
-                <stop offset="1" stop-color="#7c3aed"/>
-              </linearGradient>
-              <linearGradient id="riverWater" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0" stop-color="#17c3a5"/>
-                <stop offset=".45" stop-color="#1fb6e8"/>
-                <stop offset=".75" stop-color="#2e6bff"/>
-                <stop offset="1" stop-color="#7c3aed"/>
-              </linearGradient>
-            </defs>
-
-            <!-- north arrow: north is up, the journey runs west, right to left -->
-            <g stroke="#b7c2d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M928 58 V36"/>
-              <path d="M921 43 L928 31 L935 43"/>
-            </g>
-            <text x="928" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#f4f7ff">N</text>
-
-            <!-- soft glow under the river -->
-            <path d="M905 215 C862 206 838 207 795 205 C745 200 700 192 655 185 C628 181 606 179 592 171 C574 146 556 108 550 76 C505 60 430 57 360 60 C295 63 238 68 192 76 C152 83 102 90 64 93"
-                  fill="none" stroke="#2e6bff" stroke-width="15" stroke-linecap="round" opacity=".14"/>
-            <!-- the river: Emmett at the right, west down the Payette, north up the Snake, west down the Columbia, across the Pacific to Shanghai at the left -->
-            <path d="M905 215 C862 206 838 207 795 205 C745 200 700 192 655 185 C628 181 606 179 592 171 C574 146 556 108 550 76 C505 60 430 57 360 60 C295 63 238 68 192 76 C152 83 102 90 64 93"
-                  fill="none" stroke="url(#riverWater)" stroke-width="5.5" stroke-linecap="round"/>
-            <!-- gentle wave strokes on the ocean stretch -->
-            <g fill="none" stroke="#8ec9ff" stroke-width="2" stroke-linecap="round" opacity=".35">
-              <path d="M92 128 q14 -8 28 0 q14 8 28 0"/>
-              <path d="M140 148 q14 -8 28 0 q14 8 28 0"/>
-              <path d="M205 112 q14 -8 28 0 q14 8 28 0"/>
-            </g>
-
-            <!-- put-in bridge at Emmett -->
-            <g stroke="#8b99b5" stroke-width="2.4" stroke-linecap="round">
-              <path d="M883 199 L927 207" fill="none"/>
-              <path d="M891 201 v13 M919 206 v12" fill="none"/>
-            </g>
-
-            <!-- markers -->
-            <g fill="#08111f" stroke="#8ec9ff" stroke-width="2">
-              <circle cx="905" cy="215" r="4.5"/>
-              <circle cx="795" cy="205" r="4"/>
-              <circle cx="655" cy="185" r="4"/>
-              <circle cx="592" cy="171" r="4"/>
-              <circle cx="360" cy="60" r="4"/>
-              <circle cx="192" cy="76" r="4"/>
-              <!-- ocean stops: Honolulu and Tokyo -->
-              <circle cx="262" cy="67" r="3.5"/>
-              <circle cx="125" cy="86" r="3.5"/>
-            </g>
-            <!-- Shanghai star -->
-            <path d="M58 79 l3.4 7.4 8.1 1 -5.9 5.6 1.5 8 -7.1 -3.9 -7.1 3.9 1.5 -8 -5.9 -5.6 8.1 -1 Z" fill="url(#riverGrad)"/>
-
-            <!-- marker labels -->
-            <g font-size="13" fill="#b7c2d8">
-              <text x="58" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#f4f7ff">Shanghai</text>
-              <text x="192" y="108" text-anchor="middle" font-weight="600">Pacific Ocean</text>
-              <text x="262" y="45" text-anchor="middle" font-size="11.5" fill="#8b99b5">Honolulu</text>
-              <text x="125" y="63" text-anchor="middle" font-size="11.5" fill="#8b99b5">Tokyo</text>
-              <text x="360" y="90" text-anchor="middle" font-weight="600">Columbia River</text>
-              <text x="532" y="120" text-anchor="end" font-size="11.5" fill="#8b99b5">Snake River</text>
-              <text x="590" y="203" text-anchor="middle" font-weight="600">Snake River confluence</text>
-              <text x="655" y="158" text-anchor="middle" font-weight="600">Payette</text>
-              <text x="795" y="234" text-anchor="middle" font-weight="600">Letha</text>
-              <text x="905" y="184" text-anchor="middle" font-weight="700" fill="#f4f7ff">Emmett</text>
-              <text x="945" y="265" text-anchor="end" font-size="10.5" fill="#8b99b5">Washington Ave bridge, put-in</text>
-            </g>
-
-            <!-- Gayle's boat: 9.93 mi along the Payette, past the Letha marker, downstream (west) of Bryon's -->
-            <g transform="translate(768 200)">
-              <path d="M-15 2 Q0 10 15 2 L11 -4 L-11 -4 Z" fill="#e2703a"/>
-              <circle cx="-2" cy="-9" r="3.4" fill="#f2b04a"/>
-              <path d="M-2 -6 L7 1 M-2 -6 L-12 0" stroke="#f2b04a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <text x="-18" y="-20" text-anchor="middle" font-size="12" font-weight="700" fill="#f2b04a">Gayle</text>
-            </g>
-            <!-- Bryon's boat: 7.81 mi along the Payette, just short of the Letha marker -->
-            <g transform="translate(798 214)">
-              <path d="M-15 2 Q0 10 15 2 L11 -4 L-11 -4 Z" fill="#3d94f5"/>
-              <circle cx="-2" cy="-9" r="3.4" fill="#8ec9ff"/>
-              <path d="M-2 -6 L7 1 M-2 -6 L-12 0" stroke="#8ec9ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <text x="36" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#8ec9ff">Bryon</text>
-            </g>
-          </svg>
-          <p class="row-river-cap">The route at a glance: three rivers and an ocean. Both boats are still on the Payette, with Gayle a little ahead.</p>
+        <div class="row-mapwrap">
+          <div id="raceMap" role="application" aria-label="Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and across the Pacific Ocean to Shanghai, with milestone markers and both boats on the Payette River"></div>
+          <div class="row-map-btns">
+            <button type="button" class="row-map-btn" id="raceMapAll">See the whole route</button>
+            <button type="button" class="row-map-btn" id="raceMapBoats">Back to the boats</button>
+          </div>
+          <p class="row-map-link"><a href="https://www.google.com/maps?q=43.908,-116.646" target="_blank" rel="noopener">Open the leader's spot in Google Maps</a></p>
+          <p class="row-map-cap">Where the boats are now: on the Payette River, Gayle past Letha and bound for Falk Bridge, Bryon right at Letha's doorstep.</p>
         </div>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+        (function(){
+          "use strict";
+          /* ================================================================
+             RACE MAP DATA: the single place to update when standings change.
+             On each standings update:
+             - boats: set lat/lng from the channel walk (see the race tracker),
+               plus mi, rows, and the next-checkpoint text.
+             - leaderGoogleMaps: set to the LEADER's coordinates (Bryon's
+               standing rule: always pin the one ahead) and update the
+               "Open the leader's spot" link above to match.
+             - milestones and route arrays only change if the route changes.
+             Ocean stops use longitudes unwrapped past -180 (Tokyo -220.307,
+             Shanghai -238.526) so the route line runs west across the Pacific
+             in one piece; the map handles the rest.
+             ================================================================ */
+          var RACE_MAP_DATA = {
+            leaderGoogleMaps: "https://www.google.com/maps?q=43.908,-116.646",
+            boats: [
+              {name:"Gayle", cls:"gayle", color:"#f2b04a", lat:43.908, lng:-116.646, mi:"9.93", rows:6, next:"Falk Bridge, 5.1 mi ahead"},
+              {name:"Bryon", cls:"", color:"#3d94f5", lat:43.888, lng:-116.618, mi:"7.81", rows:6, next:"Letha, 0.2 mi ahead"}
+            ],
+            milestones: [
+              {name:"Letha", miles:"8", lat:43.891, lng:-116.619, note:"First town marker on the Payette."},
+              {name:"Falk Bridge", miles:"15", lat:43.949, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
+              {name:"Fifty-two Bridge", miles:"19", lat:43.974, lng:-116.770, note:"The SH 52 bridge east of New Plymouth."},
+              {name:"Blacks Bridge", miles:"21", lat:43.991, lng:-116.796, note:"The US 30 bridge north of New Plymouth."},
+              {name:"Birding Island", miles:"23", lat:44.008, lng:-116.817, note:"Payette River WMA."},
+              {name:"Snake River confluence", miles:"30", lat:44.040, lng:-116.924, note:"The Payette meets the Snake River."},
+              {name:"Hells Canyon", miles:"about 170", lat:45.450, lng:-116.620, note:"The Snake runs through the deepest river gorge in North America."},
+              {name:"Lewiston", miles:"about 280", lat:46.417, lng:-117.021, note:"Where the Snake meets the Clearwater."},
+              {name:"Tri-Cities", miles:"about 420", lat:46.208, lng:-119.055, note:"The Snake meets the Columbia River."},
+              {name:"Portland", miles:"about 640", lat:45.575, lng:-122.675, note:"Down the Columbia to the Rose City."},
+              {name:"Astoria / Pacific", miles:"about 735", lat:46.188, lng:-123.831, note:"The Columbia reaches the Pacific Ocean."},
+              {name:"Honolulu", miles:"about 3,437", lat:21.307, lng:-157.858, note:"First ocean stop: Hawaii."},
+              {name:"Halfway", miles:"about 4,193", lat:26.340, lng:-168.479, note:"Halfway to Shanghai."},
+              {name:"Tokyo", miles:"about 7,295", lat:35.676, lng:-220.307, note:"Second ocean stop: Japan."},
+              {name:"Shanghai", miles:"8,385", lat:31.230, lng:-238.526, note:"The finish line: Shanghai, China.", finish:true}
+            ],
+            /* Payette River channel, Washington Ave bridge to the Snake confluence:
+               real OSM channel geometry (ways 24446033 + 24445983), decimated. */
+            payette: [
+        [43.88217,-116.49926],[43.88245,-116.50216],[43.88243,-116.50409],[43.88126,-116.51080],[43.87956,-116.51591],[43.87734,-116.51856],
+        [43.87667,-116.51875],[43.87481,-116.52133],[43.87406,-116.52430],[43.87351,-116.52676],[43.87328,-116.52968],[43.87390,-116.53136],
+        [43.87426,-116.53291],[43.87367,-116.53442],[43.87236,-116.53527],[43.87180,-116.53672],[43.87144,-116.53810],[43.87150,-116.53882],
+        [43.87085,-116.53968],[43.87062,-116.54152],[43.86996,-116.54315],[43.86957,-116.54467],[43.86966,-116.54617],[43.87056,-116.54802],
+        [43.87073,-116.55130],[43.87019,-116.55406],[43.86998,-116.55726],[43.86983,-116.56045],[43.87028,-116.56275],[43.87090,-116.56433],
+        [43.87085,-116.56577],[43.87030,-116.56756],[43.87010,-116.56978],[43.87118,-116.57055],[43.87223,-116.57194],[43.87262,-116.57375],
+        [43.87254,-116.57552],[43.87303,-116.57707],[43.87454,-116.57898],[43.87628,-116.57956],[43.87734,-116.57929],[43.87845,-116.57872],
+        [43.87989,-116.57839],[43.88115,-116.57883],[43.88191,-116.57980],[43.88216,-116.58121],[43.88207,-116.58260],[43.88135,-116.58388],
+        [43.88073,-116.58453],[43.88047,-116.58574],[43.88007,-116.58657],[43.87973,-116.58825],[43.88017,-116.58969],[43.88139,-116.59078],
+        [43.88261,-116.59115],[43.88411,-116.59126],[43.88480,-116.59201],[43.88530,-116.59371],[43.88491,-116.59657],[43.88410,-116.59757],
+        [43.88300,-116.59882],[43.88204,-116.60061],[43.88213,-116.60272],[43.88304,-116.60398],[43.88443,-116.60427],[43.88573,-116.60395],
+        [43.88726,-116.60573],[43.88792,-116.60741],[43.88814,-116.60984],[43.88755,-116.61220],[43.88698,-116.61369],[43.88641,-116.61466],
+        [43.88646,-116.61653],[43.88722,-116.61808],[43.88886,-116.61896],[43.89028,-116.61914],[43.89168,-116.62006],[43.89370,-116.62219],
+        [43.89492,-116.62340],[43.89668,-116.62521],[43.89672,-116.62688],[43.89705,-116.62852],[43.89802,-116.63058],[43.89887,-116.63128],
+        [43.89990,-116.63160],[43.90186,-116.63363],[43.90253,-116.63521],[43.90340,-116.63601],[43.90551,-116.63783],[43.90670,-116.63988],
+        [43.90700,-116.64221],[43.90747,-116.64429],[43.90782,-116.64724],[43.90926,-116.64922],[43.91013,-116.65092],[43.91038,-116.65256],
+        [43.91039,-116.65344],[43.91012,-116.65412],[43.91049,-116.65511],[43.91062,-116.65763],[43.91068,-116.65884],[43.91104,-116.66002],
+        [43.91155,-116.66180],[43.91226,-116.66316],[43.91326,-116.66389],[43.91489,-116.66397],[43.91570,-116.66412],[43.91660,-116.66449],
+        [43.91790,-116.66648],[43.91918,-116.66845],[43.92202,-116.67179],[43.92480,-116.67647],[43.92531,-116.67837],[43.92741,-116.68082],
+        [43.92861,-116.68215],[43.92956,-116.68413],[43.93008,-116.68423],[43.93085,-116.68558],[43.93157,-116.68671],[43.93190,-116.68807],
+        [43.93290,-116.69022],[43.93345,-116.69285],[43.93382,-116.69589],[43.93414,-116.69908],[43.93434,-116.69955],[43.93452,-116.70067],
+        [43.93425,-116.70152],[43.93449,-116.70281],[43.93619,-116.70639],[43.93757,-116.70910],[43.93951,-116.71120],[43.94140,-116.71166],
+        [43.94278,-116.71140],[43.94403,-116.70998],[43.94448,-116.70879],[43.94535,-116.70726],[43.94620,-116.70668],[43.94716,-116.70705],
+        [43.94923,-116.70923],[43.95001,-116.71015],[43.95143,-116.71067],[43.95233,-116.71102],[43.95282,-116.71233],[43.95344,-116.71470],
+        [43.95382,-116.71680],[43.95426,-116.71759],[43.95523,-116.71836],[43.95590,-116.71962],[43.95662,-116.72137],[43.95668,-116.72431],
+        [43.95632,-116.72739],[43.95564,-116.73012],[43.95528,-116.73325],[43.95627,-116.73773],[43.95790,-116.74077],[43.95914,-116.74317],
+        [43.96056,-116.74497],[43.96073,-116.74832],[43.96057,-116.75084],[43.96054,-116.75321],[43.96161,-116.75616],[43.96349,-116.75936],
+        [43.96530,-116.76103],[43.96660,-116.76204],[43.96811,-116.76227],[43.96905,-116.76187],[43.96933,-116.76148],[43.97011,-116.76215],
+        [43.97105,-116.76366],[43.97162,-116.76524],[43.97227,-116.76729],[43.97328,-116.76893],[43.97421,-116.76996],[43.97527,-116.77029],
+        [43.97622,-116.77117],[43.97697,-116.77238],[43.97743,-116.77375],[43.97706,-116.77614],[43.97781,-116.77786],[43.97860,-116.77949],
+        [43.98038,-116.78185],[43.98164,-116.78286],[43.98208,-116.78413],[43.98192,-116.78557],[43.98113,-116.78699],[43.98148,-116.78874],
+        [43.98232,-116.79013],[43.98329,-116.79059],[43.98478,-116.79060],[43.98580,-116.79122],[43.98680,-116.79248],[43.98757,-116.79357],
+        [43.98885,-116.79446],[43.98962,-116.79491],[43.99093,-116.79630],[43.99251,-116.79722],[43.99377,-116.79912],[43.99440,-116.80101],
+        [43.99568,-116.80180],[43.99767,-116.80240],[43.99940,-116.80226],[44.00097,-116.80108],[44.00209,-116.80059],[44.00355,-116.80198],
+        [44.00471,-116.80287],[44.00536,-116.80371],[44.00535,-116.80436],[44.00505,-116.80510],[44.00514,-116.80591],[44.00536,-116.80667],
+        [44.00556,-116.80740],[44.00600,-116.80818],[44.00665,-116.80888],[44.00732,-116.81010],[44.00792,-116.81143],[44.00810,-116.81265],
+        [44.00831,-116.81349],[44.00843,-116.81425],[44.00809,-116.81524],[44.00753,-116.81668],[44.00759,-116.81800],[44.00810,-116.81926],
+        [44.00890,-116.81951],[44.00962,-116.81979],[44.01033,-116.81918],[44.01135,-116.81895],[44.01196,-116.81947],[44.01229,-116.82034],
+        [44.01250,-116.82171],[44.01243,-116.82279],[44.01231,-116.82404],[44.01231,-116.82483],[44.01267,-116.82635],[44.01294,-116.82766],
+        [44.01348,-116.82835],[44.01331,-116.82918],[44.01295,-116.83065],[44.01232,-116.83294],[44.01221,-116.83556],[44.01274,-116.83738],
+        [44.01278,-116.83933],[44.01299,-116.84128],[44.01362,-116.84349],[44.01467,-116.84510],[44.01579,-116.84609],[44.01683,-116.84706],
+        [44.01768,-116.84850],[44.01827,-116.85042],[44.01896,-116.85276],[44.01976,-116.85422],[44.02079,-116.85566],[44.02225,-116.85623],
+        [44.02361,-116.85622],[44.02414,-116.85622],[44.02565,-116.85710],[44.02671,-116.85862],[44.02701,-116.86125],[44.02576,-116.86458],
+        [44.02329,-116.87050],[44.02225,-116.87313],[44.02150,-116.87540],[44.02191,-116.87848],[44.02286,-116.88115],[44.02281,-116.88474],
+        [44.02277,-116.88832],[44.02363,-116.89151],[44.02558,-116.89321],[44.02776,-116.89437],[44.03016,-116.89680],[44.03141,-116.89931],
+        [44.03166,-116.90221],[44.03098,-116.90625],[44.03152,-116.90852],[44.03311,-116.91269],[44.03481,-116.91650],[44.03614,-116.91951],
+        [44.03766,-116.92280],[44.03868,-116.92357],[44.03984,-116.92413]
+            ],
+            /* Snake and Columbia rivers, confluence to Astoria:
+               river-following waypoints through the milestone towns. */
+            snakeColumbia: [
+              [44.040,-116.924],[44.120,-116.975],[44.248,-116.972],[44.352,-117.205],[44.560,-117.235],[44.780,-117.115],
+              [44.945,-116.955],[45.100,-116.800],[45.280,-116.665],[45.450,-116.620],[45.660,-116.575],[45.880,-116.760],
+              [46.120,-116.940],[46.417,-117.021],[46.550,-117.350],[46.620,-117.900],[46.560,-118.300],[46.400,-118.700],
+              [46.250,-118.880],[46.208,-119.055],[46.060,-119.200],[45.945,-119.285],[45.920,-119.500],[45.855,-119.850],
+              [45.730,-120.350],[45.690,-120.800],[45.605,-121.180],[45.705,-121.515],[45.665,-121.900],[45.585,-122.300],
+              [45.575,-122.675],[45.760,-122.840],[46.050,-122.955],[46.150,-123.350],[46.188,-123.831]
+            ],
+            /* Ocean stops in order; the map draws great-circle arcs between them. */
+            oceanStops: [
+              [46.188,-123.831],
+              [21.307,-157.858],
+              [35.676,-220.307],
+              [31.230,-238.526]
+            ]
+          };
+
+          function gcArc(a, b, n){
+            function vec(p){ var la=p[0]*Math.PI/180, lo=p[1]*Math.PI/180;
+              return [Math.cos(la)*Math.cos(lo), Math.cos(la)*Math.sin(lo), Math.sin(la)]; }
+            var va=vec(a), vb=vec(b);
+            var dot=Math.max(-1, Math.min(1, va[0]*vb[0]+va[1]*vb[1]+va[2]*vb[2]));
+            var om=Math.acos(dot), so=Math.sin(om), pts=[], i, f, k0, k1, x, y, z, la, lo;
+            for(i=0;i<=n;i++){
+              f=i/n; k0=Math.sin((1-f)*om)/so; k1=Math.sin(f*om)/so;
+              x=k0*va[0]+k1*vb[0]; y=k0*va[1]+k1*vb[1]; z=k0*va[2]+k1*vb[2];
+              la=Math.atan2(z, Math.sqrt(x*x+y*y))*180/Math.PI;
+              lo=Math.atan2(y,x)*180/Math.PI;
+              if(lo>0 && a[1]<0) lo-=360;
+              pts.push([Math.round(la*1000)/1000, Math.round(lo*1000)/1000]);
+            }
+            return pts;
+          }
+
+          var D = RACE_MAP_DATA;
+          var route = D.payette.concat(D.snakeColumbia.slice(1));
+          var ocean = [], legN = [26, 44, 16], s;
+          for(s=0; s<3; s++){
+            var arc = gcArc(D.oceanStops[s], D.oceanStops[s+1], legN[s]);
+            ocean = ocean.concat(ocean.length ? arc.slice(1) : arc);
+          }
+          route = route.concat(ocean.slice(1));
+
+          var map = L.map("raceMap", {worldCopyJump:true, scrollWheelZoom:false});
+          map.attributionControl.setPrefix(false);
+          L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+            attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
+            subdomains: "abcd",
+            maxZoom: 20
+          }).addTo(map);
+
+          L.polyline(route, {color:"#2e6bff", weight:10, opacity:0.22, lineCap:"round"}).addTo(map);
+          L.polyline(route, {color:"#35b6f0", weight:3, opacity:0.95, lineCap:"round"}).addTo(map);
+
+          D.milestones.forEach(function(m){
+            var pop = "<b>"+m.name+"</b><br>Mile "+m.miles+" of 8,385<br>"+m.note;
+            if(m.finish){
+              L.marker([m.lat, m.lng], {icon: L.divIcon({className:"ms-icon", html:"<div class=\"ms-star\">&#9733;</div>", iconSize:[24,24]})}).addTo(map).bindPopup(pop);
+            } else {
+              L.circleMarker([m.lat, m.lng], {radius:5, weight:1.5, color:"#08111f", fillColor:"#8ec9ff", fillOpacity:1}).addTo(map).bindPopup(pop);
+            }
+          });
+
+          D.boats.forEach(function(b){
+            L.circleMarker([b.lat, b.lng], {radius:7, weight:2, color:"#08111f", fillColor:b.color, fillOpacity:1}).addTo(map);
+            L.marker([b.lat, b.lng], {icon: L.divIcon({className:"boat-icon", html:"<div class=\"boat-tag "+b.cls+"\"><i></i>"+b.name+"</div>", iconSize:[0,0]})}).addTo(map)
+              .bindPopup("<b>"+b.name+"</b><br>"+b.mi+" mi rowed, "+b.rows+" rows logged<br>Next checkpoint: "+b.next);
+          });
+
+          var boatsBounds = L.latLngBounds(D.boats.map(function(b){ return [b.lat, b.lng]; })).pad(0.9);
+          var routeBounds = L.latLngBounds(route);
+          function showBoats(){ map.fitBounds(boatsBounds, {padding:[30,30], maxZoom:13}); }
+          showBoats();
+          document.getElementById("raceMapAll").addEventListener("click", function(){ map.fitBounds(routeBounds, {padding:[24,24]}); });
+          document.getElementById("raceMapBoats").addEventListener("click", showBoats);
+          window.addEventListener("load", function(){ setTimeout(function(){ map.invalidateSize(); }, 350); });
+        })();
+        </script>
         <div class="row-bars">
           <div class="row-line">
             <div class="row-head"><b>Gayle</b><span>9.93 mi rowed (15.98 km) · 6 rows logged</span></div>
@@ -677,17 +783,6 @@
           Payette, and Bryon has 0.2 more miles to Letha on the Payette. Next milestone: the 100 km
           Century mark, with 71.45 km to go. Totals are updated here as Gayle and Bryon report them.
         </div>
-        <div class="row-gmap">
-          <iframe title="Google Map showing where the boats are now on the Payette River"
-                  src="https://maps.google.com/maps?q=43.908,-116.646&z=13&output=embed"
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <a class="row-gmap-link" href="https://www.google.com/maps?q=43.908,-116.646" target="_blank" rel="noopener">
-            <svg width="15" height="20" viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 0C3.4 0 0 3.3 0 7.4 0 12.4 7.5 20 7.5 20s7.5-7.6 7.5-12.6C15 3.3 11.6 0 7.5 0zm0 10.2a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z" fill="#e2703a"/></svg>
-            <span>See where the boats are on Google Maps</span>
-            <span class="go" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-        <p class="row-gmap-cap">Where the boats are now: on the Payette River, Gayle past Letha and bound for Falk Bridge, Bryon right at Letha's doorstep.</p>
         <p class="row-updated">Standings last updated Dec 16, 2026, 3:14 PM MST</p>
       </div>
 
