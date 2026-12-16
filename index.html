@@ -207,13 +207,13 @@
   #raceMap .leaflet-control-attribution a{color:#7d90ab}
   #raceMap .boat-icon,#raceMap .ms-icon{background:none;border:none}
   .boat-tag{
-    display:flex;align-items:center;gap:6px;white-space:nowrap;transform:translate(-50%,-150%);
+    display:flex;align-items:center;gap:6px;white-space:nowrap;transform:translate(10%,-115%);
     background:rgba(8,17,31,.9);border:1.5px solid #8ec9ff;border-radius:999px;
     padding:4px 11px 4px 8px;font-family:var(--font);font-weight:800;font-size:.8rem;color:#f4f7ff;
     box-shadow:0 3px 12px rgba(0,0,0,.45);
   }
   .boat-tag i{width:9px;height:9px;border-radius:50%;background:#3d94f5;flex:none}
-  .boat-tag.gayle{border-color:#e2703a}
+  .boat-tag.gayle{border-color:#e2703a;transform:translate(-110%,-225%)}
   .boat-tag.gayle i{background:#f2b04a}
   .ms-star{
     transform:translate(-50%,-50%);font-size:21px;line-height:1;color:#a8e10c;text-align:center;
@@ -731,13 +731,16 @@
 
           var map = L.map("raceMap", {worldCopyJump:true, scrollWheelZoom:false});
           map.attributionControl.setPrefix(false);
-          L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-            attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
-            subdomains: "abcd",
-            maxZoom: 20
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            attribution: "Imagery: Esri, Maxar, Earthstar Geographics",
+            maxZoom: 19
+          }).addTo(map);
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+            attribution: "Labels: Esri, &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+            maxZoom: 19
           }).addTo(map);
 
-          L.polyline(route, {color:"#2e6bff", weight:10, opacity:0.22, lineCap:"round"}).addTo(map);
+          L.polyline(route, {color:"#1b4fd8", weight:12, opacity:0.35, lineCap:"round"}).addTo(map);
           L.polyline(route, {color:"#35b6f0", weight:3, opacity:0.95, lineCap:"round"}).addTo(map);
 
           D.milestones.forEach(function(m){
