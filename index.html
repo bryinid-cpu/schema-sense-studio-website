@@ -744,7 +744,11 @@
                OSM relation 2183786, Payette confluence to the surveyed mouth node. Columbia:
                OSM relation 2183775 plus the four main-channel ways that complete the river
                below Portland (they join the relation ways node for node), Snake mouth to the
-               channel node nearest Astoria. First point repeats the Payette's last point. */
+               channel node nearest Astoria, then continuing on OSM way 905085019 (the
+               Columbia River centerline, which passes through that node exactly) down the
+               entrance channel between the jetties to the Columbia River bar, so the river
+               line ends offshore in open water where the ocean arcs begin. First point
+               repeats the Payette's last point. */
             snakeColumbia: [
         [44.03984,-116.92413], [44.03290,-116.94050], [44.03572,-116.94334], [44.03713,-116.94627], [44.03843,-116.94931], [44.03979,-116.95191],
         [44.04067,-116.95402], [44.04252,-116.95604], [44.04260,-116.95612], [44.04270,-116.95624], [44.04298,-116.95660], [44.04402,-116.95670],
@@ -1175,11 +1179,16 @@
         [46.25598,-123.61276], [46.25602,-123.61531], [46.25609,-123.61974], [46.25610,-123.62031], [46.25664,-123.62406], [46.25730,-123.62871],
         [46.25777,-123.63198], [46.25849,-123.63705], [46.25895,-123.64031], [46.25957,-123.64465], [46.26022,-123.64917], [46.26057,-123.65163],
         [46.26051,-123.65316], [46.26031,-123.65802], [46.26015,-123.66192], [46.26008,-123.66360], [46.25857,-123.66667], [46.24802,-123.68817],
-        [46.24104,-123.70486], [46.23686,-123.72922], [46.22986,-123.75464], [46.22726,-123.76412], [46.22551,-123.77046], [46.21564,-123.86142]
+        [46.24104,-123.70486], [46.23686,-123.72922], [46.22986,-123.75464], [46.22726,-123.76412], [46.22551,-123.77046], [46.21564,-123.86142],
+        [46.21745,-123.89938], [46.22048,-123.91103], [46.22870,-123.93500], [46.24423,-123.96628], [46.25238,-123.99905], [46.25347,-124.02197],
+        [46.25352,-124.02302], [46.24927,-124.08614]
             ],
-            /* Ocean stops in order; the map draws great-circle arcs between them. */
+            /* Ocean stops in order; the map draws great-circle arcs between them.
+               The first stop is the Columbia River bar point (46.24927,-124.08614),
+               the exact point where the river line above ends, so the first arc
+               starts offshore in open water and never crosses the coast. */
             oceanStops: [
-              [46.188,-123.831],
+              [46.24927,-124.08614],
               [21.307,-157.858],
               [35.676,-220.307],
               [31.230,-238.526]
