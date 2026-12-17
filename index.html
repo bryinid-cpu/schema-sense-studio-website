@@ -602,6 +602,10 @@
           <div class="row-dest-btns" role="group" aria-label="Choose a destination">
             <button type="button" class="row-map-btn row-dest-btn active" id="destShanghai">Shanghai</button>
             <button type="button" class="row-map-btn row-dest-btn" id="destBend">Bend, Oregon</button>
+            <button type="button" class="row-map-btn row-dest-btn" id="destSanDiego">San Diego</button>
+            <button type="button" class="row-map-btn row-dest-btn" id="destNorthPole">North Pole</button>
+            <button type="button" class="row-map-btn row-dest-btn" id="destFortLauderdale">Fort Lauderdale</button>
+            <button type="button" class="row-map-btn row-dest-btn" id="destNYC">New York City</button>
           </div>
           <div class="row-dest-info" id="raceDestInfo" aria-live="polite"></div>
           <div id="raceMap" role="application" aria-label="Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and across the Pacific Ocean to Shanghai, with milestone markers and both boats on the Payette River"></div>
@@ -1781,6 +1785,126 @@
                 {name:"Madras / Lake Billy Chinook", miles:"627", lat:44.57182, lng:-121.27825, note:"The reservoir reach, where the Deschutes meets the Crooked and Metolius rivers."},
                 {name:"Bend", miles:"678.2", lat:44.05979, lng:-121.31605, note:"The finish line: Bend, Oregon, on the Deschutes.", finish:true}
               ]
+            },
+            sandiego: {
+              label: "San Diego",
+              totalMi: 1831,
+              totalLabel: "1,831",
+              totalText: "about 1,831 mi (2,947 km) of river and ocean",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, then down the Pacific coast to San Diego, California, with milestone markers and both boats on the Payette River",
+              next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
+              milestones: [
+                {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
+                {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
+                {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
+                {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"Oregon coast", miles:"about 960", lat:43.0, lng:-124.5, note:"Down the Oregon coast in open Pacific water."},
+                {name:"San Francisco", miles:"about 1,337", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
+                {name:"Southern California Bight", miles:"about 1,619", lat:34.0, lng:-120.5, note:"The curve of the Southern California coast."},
+                {name:"San Diego", miles:"1,831", lat:32.715, lng:-117.161, note:"The finish line: San Diego, California.", finish:true}
+              ]
+            },
+            northpole: {
+              label: "North Pole",
+              totalMi: 4567,
+              totalLabel: "4,567",
+              totalText: "about 4,567 mi (7,350 km) of river, coast, and Arctic ocean",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, up the Alaska coast, through the Bering Strait, and across the Arctic Ocean to the North Pole, with milestone markers and both boats on the Payette River",
+              next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
+              milestones: [
+                {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
+                {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
+                {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
+                {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"Inside Passage", miles:"about 977", lat:49.0, lng:-127.0, note:"North along the British Columbia coast. This track follows the water north: rivers to the Pacific, up the Alaska coast, through the Bering Strait, and across the Arctic Ocean."},
+                {name:"Southeast Alaska", miles:"about 1,463", lat:55.0, lng:-133.0, note:"The island channels of Southeast Alaska."},
+                {name:"Juneau", miles:"about 1,697", lat:58.3, lng:-134.4, note:"Alaska's capital, reachable only by water and air."},
+                {name:"Gulf of Alaska", miles:"about 1,959", lat:60.0, lng:-141.0, note:"Across the top of the Gulf of Alaska."},
+                {name:"Nome", miles:"about 2,695", lat:64.5, lng:-161.9, note:"The Bering Sea town at the end of the Iditarod trail."},
+                {name:"Bering Strait", miles:"about 2,893", lat:65.8, lng:-168.0, note:"The narrow water between Alaska and Russia."},
+                {name:"Arctic coast", miles:"about 3,321", lat:72.0, lng:-168.0, note:"Into the Arctic Ocean, north of Alaska."},
+                {name:"High Arctic", miles:"about 3,875", lat:80.0, lng:-170.0, note:"Open Arctic Ocean, far from any shore."},
+                {name:"North Pole", miles:"4,567", lat:90.0, lng:0.0, note:"The finish line: the North Pole, the top of the world.", finish:true}
+              ]
+            },
+            fortlauderdale: {
+              label: "Fort Lauderdale, Florida",
+              totalMi: 6155,
+              totalLabel: "6,155",
+              totalText: "about 6,155 mi (9,906 km) of river and ocean via the Panama Canal",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, down the Pacific coast, through the Panama Canal, and across the Caribbean to Fort Lauderdale, Florida, with milestone markers and both boats on the Payette River",
+              next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
+              milestones: [
+                {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
+                {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
+                {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
+                {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"San Francisco", miles:"about 1,323", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
+                {name:"San Diego", miles:"about 1,781", lat:32.715, lng:-117.161, note:"Down the California coast to San Diego."},
+                {name:"Baja / Cabo", miles:"about 2,582", lat:23.0, lng:-110.0, note:"Around the tip of the Baja California peninsula."},
+                {name:"Acapulco", miles:"about 3,361", lat:16.9, lng:-99.9, note:"Down the Mexican Pacific coast."},
+                {name:"Panama Canal, Pacific entrance", miles:"about 4,835", lat:8.95, lng:-79.57, note:"Balboa, the Pacific entrance to the Panama Canal."},
+                {name:"Panama Canal, Caribbean entrance", miles:"about 4,871", lat:9.35, lng:-79.9, note:"Colon, the Caribbean end of the Panama Canal."},
+                {name:"Jamaica / Caribbean", miles:"about 5,523", lat:18.0, lng:-76.0, note:"Across the Caribbean Sea, south of Jamaica."},
+                {name:"Straits of Florida", miles:"about 5,936", lat:23.0, lng:-79.5, note:"The fast water between Cuba and Florida."},
+                {name:"Fort Lauderdale", miles:"6,155", lat:26.122, lng:-80.137, note:"The finish line: Fort Lauderdale, Florida.", finish:true}
+              ]
+            },
+            nyc: {
+              label: "New York City",
+              totalMi: 7321,
+              totalLabel: "7,321",
+              totalText: "about 7,321 mi (11,782 km), rivers first: down the Snake and Columbia, through the Panama Canal, and up the Hudson",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, through the Panama Canal, and up the East Coast and the Hudson River to New York City, with milestone markers and both boats on the Payette River",
+              next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
+              milestones: [
+                {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
+                {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
+                {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
+                {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"San Francisco", miles:"about 1,323", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
+                {name:"San Diego", miles:"about 1,781", lat:32.715, lng:-117.161, note:"Down the California coast to San Diego."},
+                {name:"Baja / Cabo", miles:"about 2,582", lat:23.0, lng:-110.0, note:"Around the tip of the Baja California peninsula."},
+                {name:"Acapulco", miles:"about 3,361", lat:16.9, lng:-99.9, note:"Down the Mexican Pacific coast."},
+                {name:"Panama Canal, Pacific entrance", miles:"about 4,835", lat:8.95, lng:-79.57, note:"Balboa, the Pacific entrance to the Panama Canal."},
+                {name:"Panama Canal, Caribbean entrance", miles:"about 4,871", lat:9.35, lng:-79.9, note:"Colon, the Caribbean end of the Panama Canal."},
+                {name:"Jamaica / Caribbean", miles:"about 5,523", lat:18.0, lng:-76.0, note:"Across the Caribbean Sea, south of Jamaica."},
+                {name:"Straits of Florida", miles:"about 5,936", lat:23.0, lng:-79.5, note:"The fast water between Cuba and Florida."},
+                {name:"Fort Lauderdale", miles:"about 6,155", lat:26.122, lng:-80.137, note:"Up the Florida coast, still heading north. Rivers first where the water allows: this track starts on the Payette, Snake, and Columbia rivers and finishes on the Hudson."},
+                {name:"Savannah coast", miles:"about 6,562", lat:32.0, lng:-80.5, note:"Off the Georgia coast near Savannah."},
+                {name:"Cape Hatteras", miles:"about 6,916", lat:35.2, lng:-75.7, note:"Around Cape Hatteras, North Carolina."},
+                {name:"Chesapeake Bay", miles:"about 7,041", lat:37.0, lng:-76.0, note:"Past the mouth of Chesapeake Bay."},
+                {name:"New Jersey coast", miles:"about 7,220", lat:39.3, lng:-74.5, note:"Up the New Jersey coast toward New York Harbor."},
+                {name:"New York City", miles:"7,321", lat:40.713, lng:-74.006, note:"The finish line: New York City. The last leg runs up the Hudson River.", finish:true}
+              ]
             }
           };
 
@@ -1810,9 +1934,23 @@
           }
           var bendRoute = stemRoute.slice(0, DESTINATIONS.bend.stemPoints)
             .concat(D.columbiaSouthChannel, D.deschutes.slice(1));
+          function chainRoute(points, segN){
+            var out = [], i, arc;
+            for(i=0; i<points.length-1; i++){
+              arc = gcArc(points[i], points[i+1], segN || 16);
+              out = out.concat(out.length ? arc.slice(1) : arc);
+            }
+            return out;
+          }
+          var ASTORIA = [46.218, -123.838];
+          var flPoints = [ASTORIA, [37.774,-122.419], [32.715,-117.161], [23.0,-110.0], [16.9,-99.9], [8.95,-79.57], [9.35,-79.9], [18.0,-76.0], [23.0,-79.5], [26.122,-80.137]];
           var ROUTES = {
             shanghai: stemRoute.concat(ocean.slice(1)),
-            bend: bendRoute
+            bend: bendRoute,
+            sandiego: stemRoute.concat(chainRoute([ASTORIA, [43.0,-124.5], [37.774,-122.419], [34.0,-120.5], [32.715,-117.161]], 16).slice(1)),
+            northpole: stemRoute.concat(chainRoute([ASTORIA, [49.0,-127.0], [55.0,-133.0], [58.3,-134.4], [60.0,-141.0], [64.5,-161.9], [65.8,-168.0], [72.0,-168.0], [80.0,-170.0], [90.0, 0.0]], 16).slice(1)),
+            fortlauderdale: stemRoute.concat(chainRoute(flPoints, 16).slice(1)),
+            nyc: stemRoute.concat(chainRoute(flPoints.concat([[32.0,-80.5], [35.2,-75.7], [37.0,-76.0], [39.3,-74.5], [40.713,-74.006]]), 16).slice(1))
           };
 
           var map = L.map("raceMap", {worldCopyJump:true, scrollWheelZoom:false});
@@ -1849,9 +1987,24 @@
             html += "<div><b>Together:</b> " + fmtNum(together, 2) + " mi rowed &middot; " +
               (together / dest.totalMi * 100).toFixed(2) + "% of the way &middot; " +
               fmtNum(dest.totalMi - together, 1) + " mi to go</div>";
+            if(together > 0 && dest.totalMi > together){
+              var startDay = new Date(2026, 11, 11);
+              var nowD = new Date();
+              var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+              var daysElapsed = Math.max(1, Math.round((todayD - startDay) / 86400000));
+              var pace = together / daysElapsed;
+              if(pace > 0){
+                var daysRemain = (dest.totalMi - together) / pace;
+                var etaD = new Date(todayD.getTime() + daysRemain * 86400000);
+                var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+                html += "<div>Estimated arrival (together, at the current pace of " + pace.toFixed(1) +
+                  " mi a day since Dec 11): about " + monthNames[etaD.getMonth()] + " " + etaD.getFullYear() + "</div>";
+              }
+            }
             document.getElementById("raceDestInfo").innerHTML = html;
           }
 
+          var DEST_BTN = {shanghai:"destShanghai", bend:"destBend", sandiego:"destSanDiego", northpole:"destNorthPole", fortlauderdale:"destFortLauderdale", nyc:"destNYC"};
           function setDestination(id){
             var dest = DESTINATIONS[id];
             var route = ROUTES[id];
@@ -1867,8 +2020,10 @@
               }
             });
             destBounds = L.latLngBounds(route);
-            document.getElementById("destShanghai").classList.toggle("active", id === "shanghai");
-            document.getElementById("destBend").classList.toggle("active", id === "bend");
+            Object.keys(DEST_BTN).forEach(function(k){
+              var el = document.getElementById(DEST_BTN[k]);
+              if(el) el.classList.toggle("active", k === id);
+            });
             document.getElementById("raceMap").setAttribute("aria-label", dest.ariaLabel);
             renderDestInfo(dest);
           }
@@ -1891,8 +2046,10 @@
           showBoats();
           document.getElementById("raceMapAll").addEventListener("click", function(){ map.fitBounds(destBounds, {padding:[24,24]}); });
           document.getElementById("raceMapBoats").addEventListener("click", showBoats);
-          document.getElementById("destShanghai").addEventListener("click", function(){ setDestination("shanghai"); });
-          document.getElementById("destBend").addEventListener("click", function(){ setDestination("bend"); });
+          Object.keys(DEST_BTN).forEach(function(k){
+            var el = document.getElementById(DEST_BTN[k]);
+            if(el) el.addEventListener("click", function(){ setDestination(k); });
+          });
           window.addEventListener("load", function(){ setTimeout(function(){ map.invalidateSize(); }, 350); });
         })();
         </script>
