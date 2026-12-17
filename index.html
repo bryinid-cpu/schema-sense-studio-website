@@ -193,9 +193,13 @@
     background:rgba(110,165,255,.06);transition:background .15s ease,transform .15s ease;
   }
   .row-map-btn:hover{background:rgba(110,165,255,.13);transform:translateY(-1px)}
-  /* destination switcher (v41): two tracks, one map */
+  /* destination picker (v45): one line tall, six tracks, one map */
   .row-dest-btns{display:flex;gap:10px;flex-wrap:wrap;margin:2px 4px 10px}
   .row-dest-btn.active{background:rgba(53,182,240,.28);border-color:#35b6f0;color:#fff}
+  .row-dest-select{flex:1 1 180px;min-width:0;cursor:pointer;font-family:var(--font);font-weight:700;font-size:.92rem;color:var(--ink);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(53,182,240,.14)}
+  .row-dest-select option{background:#0b1526;color:#f4f7ff;font-weight:600}
+  .row-dest-arrow{flex:0 0 auto;padding:10px 14px;font-size:1rem;line-height:1}
+  .row-dest-count{flex:0 0 auto;align-self:center;color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.04em}
   .row-dest-info{margin:0 4px 12px;font-size:.92rem;color:var(--body);display:grid;gap:3px}
   .row-dest-info b{color:var(--ink)}
   .row-dest-title{font-weight:800;color:var(--ink);letter-spacing:.02em}
@@ -600,12 +604,16 @@
         </details>
         <div class="row-mapwrap">
           <div class="row-dest-btns" role="group" aria-label="Choose a destination">
-            <button type="button" class="row-map-btn row-dest-btn active" id="destShanghai">Shanghai</button>
-            <button type="button" class="row-map-btn row-dest-btn" id="destBend">Bend, Oregon</button>
-            <button type="button" class="row-map-btn row-dest-btn" id="destSanDiego">San Diego</button>
-            <button type="button" class="row-map-btn row-dest-btn" id="destNorthPole">North Pole</button>
-            <button type="button" class="row-map-btn row-dest-btn" id="destFortLauderdale">Fort Lauderdale</button>
-            <button type="button" class="row-map-btn row-dest-btn" id="destNYC">New York City</button>
+            <button type="button" class="row-map-btn row-dest-arrow" id="destPrev" aria-label="Previous destination">&#8249;</button>
+            <select class="row-dest-select" id="destSelect" aria-label="Choose a destination">
+              <option value="shanghai" selected>Shanghai</option>
+              <option value="bend">Bend, Oregon</option>
+              <option value="sandiego">San Diego, California</option>
+              <option value="fortlauderdale">Fort Lauderdale, FL</option>
+              <option value="northpole">The North Pole</option>
+            </select>
+            <button type="button" class="row-map-btn row-dest-arrow" id="destNext" aria-label="Next destination">&#8250;</button>
+            <span class="row-dest-count" id="destCount">Destination 1 of 5</span>
           </div>
           <div class="row-dest-info" id="raceDestInfo" aria-live="polite"></div>
           <div id="raceMap" role="application" aria-label="Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and across the Pacific Ocean to Shanghai, with milestone markers and both boats on the Payette River"></div>
@@ -639,7 +647,7 @@
              track: label, totals, milestones, next-checkpoint text, and
              route assembly notes. To add a destination, add one entry to
              DESTINATIONS (plus any new geometry arrays it needs), one
-             switcher button above the map, and one ROUTES line in the
+             picker option above the map, and one ROUTES line in the
              code below.
              Ocean stops use longitudes unwrapped past -180 (Tokyo -220.307,
              Shanghai -238.526) so the route line runs west across the Pacific
@@ -1724,6 +1732,165 @@
                are shared OSM nodes, 0 m. */
             columbiaSouthChannel: [
         [45.66238,-120.86479], [45.65029,-120.88329], [45.64513,-120.89076], [45.64147,-120.89788], [45.63985,-120.90595], [45.64030,-120.91418]
+            ],
+            /* Pacific passage from the Columbia River bar down the coast to San Diego: offshore waypoints routed on verified open water (coastline-checked, no land crossings) (San Diego track; the opening is shared with the Fort Lauderdale track). */
+            oceanSD: [
+        [46.24927,-124.08614], [44.60000,-124.55000], [43.17143,-124.55000], [42.78780,-124.57700], [42.31429,-124.57857], [40.60000,-124.75000],
+        [38.60000,-123.85000], [37.55000,-123.05000], [36.20000,-122.35000], [34.75000,-121.00000], [34.24000,-120.16000], [34.09902,-119.77481],
+        [34.04019,-119.50590], [33.82500,-119.27500], [33.75000,-118.95000], [32.95000,-117.55000], [32.68500,-117.28000], [32.71500,-117.16100],
+            ],
+            /* Pacific passage from the Columbia River bar south past California, around the Baja tip, down the Mexican and Central American coasts to Balboa, the Panama Canal's Pacific entrance: offshore waypoints routed on verified open water (coastline-checked, no land crossings) (Fort Lauderdale track). */
+            oceanFLPacific: [
+        [46.24927,-124.08614], [44.60000,-124.55000], [43.17143,-124.55000], [42.78780,-124.57700], [42.31429,-124.57857], [40.60000,-124.75000],
+        [38.60000,-123.85000], [37.55000,-123.05000], [36.20000,-122.35000], [34.75000,-121.00000], [34.42708,-120.48754], [34.07120,-120.06655],
+        [33.92332,-119.80259], [33.71429,-119.35714], [32.60000,-117.90000], [30.50000,-116.30000], [28.83333,-114.96667], [28.39853,-115.20015],
+        [28.16267,-115.10454], [27.69694,-115.01580], [27.50502,-114.74449], [27.27473,-114.52381], [27.11328,-114.33833], [26.94861,-114.01879],
+        [26.67997,-113.58070], [26.54700,-113.04741], [26.34712,-112.77565], [26.00000,-112.39091], [25.61987,-112.15836], [25.12943,-112.23458],
+        [24.74663,-112.31000], [24.50122,-112.04469], [24.32594,-111.67222], [24.17963,-111.25276], [23.93364,-110.92170], [23.69698,-110.64995],
+        [23.38220,-110.27759], [23.23775,-110.19816], [22.84926,-110.01066], [22.90000,-108.00000], [22.98000,-106.88000], [22.78571,-106.42857],
+        [21.92857,-105.74286], [21.59881,-105.47202], [21.22857,-105.38571], [20.45742,-105.68171], [20.29206,-105.65405], [19.76992,-105.38803],
+        [19.42234,-105.08506], [19.19035,-104.78975], [18.92073,-104.18065], [18.69732,-103.83585], [18.25500,-103.37122], [18.06209,-102.82180],
+        [17.90000,-102.40000], [17.09500,-100.61500], [16.90996,-100.14916], [16.64789,-99.52734], [16.42692,-98.85000], [16.23706,-98.43790],
+        [16.04656,-97.96775], [15.90585,-97.59869], [15.88964,-97.43807], [15.77562,-97.01237], [15.63309,-96.62083], [15.50000,-96.11429],
+        [14.30000,-93.20000], [12.30000,-89.70000], [10.60000,-86.90000], [10.28421,-86.18947], [10.02087,-85.77626], [9.83005,-85.53848],
+        [9.59110,-85.18844], [9.57066,-85.04471], [9.52697,-84.59924], [9.33861,-84.13679], [9.11766,-83.76818], [8.64263,-83.76917],
+        [8.40099,-83.54736], [8.37195,-83.39027], [8.15484,-82.98357], [8.04119,-82.84533], [8.07005,-82.82033], [8.22998,-82.36823],
+        [8.00000,-81.92000], [7.69856,-81.54304], [7.58511,-81.28828], [7.26469,-80.94446], [7.17790,-80.75472], [7.30777,-80.33124],
+        [7.50832,-79.96700], [7.80000,-79.80000], [8.40000,-79.65000], [8.87000,-79.54500], [8.95300,-79.56600]
+            ],
+            /* Panama Canal on its actual line: OSM canal ways from the Balboa approach through Gatun Lake and the Gatun Locks to the Gatun approach, then the Limon Bay bridge points to Colon (Fort Lauderdale track). */
+            canalPanama: [
+        [8.94820,-79.56872], [8.96287,-79.57406], [8.96355,-79.57450], [8.96470,-79.57507], [8.96701,-79.57654], [8.97138,-79.58048],
+        [8.97503,-79.58371], [8.97523,-79.58393], [8.97598,-79.58451], [8.97910,-79.58695], [8.97931,-79.58712], [8.98246,-79.58961],
+        [8.98266,-79.58978], [8.98582,-79.59226], [8.98600,-79.59242], [8.98603,-79.59244], [8.99655,-79.60066], [9.01183,-79.61253],
+        [9.02222,-79.62422], [9.02851,-79.63053], [9.03186,-79.63527], [9.03318,-79.63690], [9.03622,-79.64065], [9.03782,-79.64261],
+        [9.03788,-79.64269], [9.03931,-79.64411], [9.04044,-79.64524], [9.04265,-79.64690], [9.04377,-79.64760], [9.04605,-79.64902],
+        [9.04771,-79.65039], [9.05010,-79.65213], [9.05147,-79.65307], [9.05578,-79.65648], [9.05676,-79.65737], [9.05862,-79.65929],
+        [9.06143,-79.66353], [9.06414,-79.66709], [9.06572,-79.66871], [9.06623,-79.66917], [9.06920,-79.67158], [9.07133,-79.67275],
+        [9.07146,-79.67282], [9.07536,-79.67446], [9.07893,-79.67580], [9.08036,-79.67633], [9.08374,-79.67761], [9.08432,-79.67782],
+        [9.08845,-79.68010], [9.09177,-79.68210], [9.09233,-79.68244], [9.09239,-79.68248], [9.09573,-79.68426], [9.10009,-79.68674],
+        [9.10343,-79.68871], [9.10350,-79.68876], [9.10676,-79.69075], [9.10714,-79.69111], [9.10983,-79.69485], [9.11119,-79.69770],
+        [9.11533,-79.70782], [9.11736,-79.71999], [9.12070,-79.74251], [9.12101,-79.74904], [9.12031,-79.75352], [9.11866,-79.75664],
+        [9.11612,-79.76093], [9.11374,-79.76522], [9.11256,-79.76831], [9.11222,-79.77226], [9.11290,-79.77569], [9.11408,-79.77912],
+        [9.11493,-79.78204], [9.11544,-79.78633], [9.11646,-79.79097], [9.11798,-79.79663], [9.11951,-79.80041], [9.12141,-79.80353],
+        [9.12493,-79.80590], [9.13086,-79.80831], [9.13629,-79.80951], [9.16018,-79.81569], [9.16408,-79.81809], [9.16713,-79.82135],
+        [9.17594,-79.83320], [9.17713,-79.83560], [9.18069,-79.84006], [9.18221,-79.84212], [9.18315,-79.84444], [9.18348,-79.84676],
+        [9.18306,-79.85010], [9.18204,-79.85294], [9.18035,-79.85603], [9.17942,-79.85895], [9.17933,-79.86186], [9.17984,-79.86547],
+        [9.18306,-79.87542], [9.18392,-79.87700], [9.18479,-79.87862], [9.20661,-79.91885], [9.20916,-79.92229], [9.21492,-79.92555],
+        [9.22017,-79.92606], [9.22695,-79.92624], [9.23288,-79.92555], [9.24869,-79.91725], [9.25093,-79.91575], [9.25831,-79.91136],
+        [9.26256,-79.91108], [9.26404,-79.91127], [9.26474,-79.91137], [9.26498,-79.91140], [9.26896,-79.91201], [9.26920,-79.91205],
+        [9.27315,-79.91265], [9.27340,-79.91269], [9.27734,-79.91330], [9.27760,-79.91334], [9.27826,-79.91344], [9.28231,-79.91412],
+        [9.30277,-79.91713], [9.30733,-79.91917], [9.31148,-79.91982], [9.32500,-79.91500], [9.34000,-79.90800]
+            ],
+            /* Caribbean passage from Colon through the Windward Passage and up the Old Bahama Channel side to Port Everglades, Fort Lauderdale: great-circle waypoint chain, coastline-checked (Fort Lauderdale track). */
+            oceanFLCarib: [
+        [9.35400,-79.90500], [9.36100,-79.90250], [9.36800,-79.90000], [9.37650,-79.89600], [9.38500,-79.89200], [9.39250,-79.88750],
+        [9.40000,-79.88300], [9.41000,-79.86900], [9.42000,-79.85500], [9.43500,-79.82750], [9.45000,-79.80000], [9.48573,-79.77624],
+        [9.52146,-79.75248], [9.55719,-79.72871], [9.59291,-79.70494], [9.62864,-79.68116], [9.66436,-79.65737], [9.70008,-79.63358],
+        [9.73580,-79.60979], [9.77152,-79.58599], [9.80723,-79.56219], [9.84295,-79.53838], [9.87866,-79.51456], [9.91437,-79.49074],
+        [9.95008,-79.46692], [9.98579,-79.44309], [10.02150,-79.41925], [10.05720,-79.39541], [10.09290,-79.37157], [10.12860,-79.34772],
+        [10.16430,-79.32386], [10.20000,-79.30000], [10.23775,-79.27885], [10.27550,-79.25770], [10.31324,-79.23654], [10.35099,-79.21538],
+        [10.38873,-79.19421], [10.42647,-79.17303], [10.46422,-79.15185], [10.50195,-79.13067], [10.53969,-79.10948], [10.57743,-79.08829],
+        [10.61516,-79.06709], [10.65290,-79.04588], [10.69063,-79.02467], [10.72836,-79.00346], [10.76609,-78.98223], [10.80382,-78.96101],
+        [10.84155,-78.93978], [10.87927,-78.91854], [10.91700,-78.89730], [10.95472,-78.87605], [10.99244,-78.85480], [11.03016,-78.83354],
+        [11.06788,-78.81227], [11.10559,-78.79101], [11.14331,-78.76973], [11.18102,-78.74845], [11.21873,-78.72716], [11.25644,-78.70587],
+        [11.29415,-78.68458], [11.33186,-78.66327], [11.36956,-78.64196], [11.40727,-78.62065], [11.44497,-78.59933], [11.48267,-78.57801],
+        [11.52037,-78.55667], [11.55807,-78.53534], [11.59577,-78.51400], [11.63346,-78.49265], [11.67115,-78.47129], [11.70885,-78.44993],
+        [11.74654,-78.42857], [11.78423,-78.40720], [11.82191,-78.38582], [11.85960,-78.36444], [11.89728,-78.34305], [11.93496,-78.32165],
+        [11.97264,-78.30025], [12.01032,-78.27884], [12.04800,-78.25743], [12.08568,-78.23601], [12.12335,-78.21459], [12.16102,-78.19316],
+        [12.19869,-78.17172], [12.23636,-78.15028], [12.27403,-78.12883], [12.31170,-78.10737], [12.34936,-78.08591], [12.38702,-78.06444],
+        [12.42468,-78.04297], [12.46234,-78.02149], [12.50000,-78.00000], [12.54035,-77.98403], [12.58071,-77.96806], [12.62106,-77.95209],
+        [12.66141,-77.93611], [12.70176,-77.92012], [12.74211,-77.90413], [12.78245,-77.88814], [12.82280,-77.87214], [12.86315,-77.85613],
+        [12.90349,-77.84012], [12.94384,-77.82410], [12.98418,-77.80808], [13.02452,-77.79206], [13.06486,-77.77602], [13.10520,-77.75999],
+        [13.14554,-77.74395], [13.18588,-77.72790], [13.22622,-77.71185], [13.26655,-77.69579], [13.30689,-77.67972], [13.34722,-77.66366],
+        [13.38755,-77.64758], [13.42789,-77.63150], [13.46822,-77.61542], [13.50855,-77.59933], [13.54887,-77.58323], [13.58920,-77.56713],
+        [13.62953,-77.55102], [13.66986,-77.53491], [13.71018,-77.51879], [13.75050,-77.50267], [13.79083,-77.48654], [13.83115,-77.47041],
+        [13.87147,-77.45427], [13.91179,-77.43812], [13.95211,-77.42197], [13.99242,-77.40581], [14.03274,-77.38965], [14.07306,-77.37348],
+        [14.11337,-77.35731], [14.15368,-77.34113], [14.19399,-77.32494], [14.23431,-77.30875], [14.27461,-77.29256], [14.31492,-77.27635],
+        [14.35523,-77.26014], [14.39554,-77.24393], [14.43584,-77.22771], [14.47615,-77.21148], [14.51645,-77.19525], [14.55675,-77.17901],
+        [14.59705,-77.16277], [14.63735,-77.14652], [14.67765,-77.13026], [14.71795,-77.11400], [14.75825,-77.09773], [14.79854,-77.08146],
+        [14.83884,-77.06518], [14.87913,-77.04889], [14.91942,-77.03260], [14.95971,-77.01630], [15.00000,-77.00000], [15.04298,-76.99567],
+        [15.08597,-76.99133], [15.12895,-76.98699], [15.17194,-76.98265], [15.21492,-76.97831], [15.25791,-76.97397], [15.30089,-76.96963],
+        [15.34388,-76.96528], [15.38686,-76.96093], [15.42985,-76.95658], [15.47283,-76.95223], [15.51581,-76.94788], [15.55880,-76.94352],
+        [15.60178,-76.93916], [15.64476,-76.93481], [15.68775,-76.93044], [15.73073,-76.92608], [15.77372,-76.92172], [15.81670,-76.91735],
+        [15.85968,-76.91298], [15.90267,-76.90861], [15.94565,-76.90424], [15.98863,-76.89987], [16.03161,-76.89549], [16.07460,-76.89111],
+        [16.11758,-76.88673], [16.16056,-76.88235], [16.20355,-76.87797], [16.24653,-76.87359], [16.28951,-76.86920], [16.33249,-76.86481],
+        [16.37547,-76.86042], [16.41846,-76.85603], [16.46144,-76.85163], [16.50442,-76.84723], [16.54740,-76.84284], [16.59038,-76.83843],
+        [16.63337,-76.83403], [16.67635,-76.82963], [16.71933,-76.82522], [16.76231,-76.82081], [16.80529,-76.81640], [16.84827,-76.81199],
+        [16.89125,-76.80757], [16.93424,-76.80316], [16.97722,-76.79874], [17.02020,-76.79432], [17.06318,-76.78990], [17.10616,-76.78547],
+        [17.14914,-76.78104], [17.19212,-76.77662], [17.23510,-76.77219], [17.27808,-76.76775], [17.32106,-76.76332], [17.36404,-76.75888],
+        [17.40702,-76.75444], [17.45000,-76.75000], [17.47849,-76.71635], [17.50697,-76.68268], [17.53544,-76.64901], [17.56391,-76.61533],
+        [17.59238,-76.58163], [17.62084,-76.54793], [17.64929,-76.51421], [17.67774,-76.48049], [17.70618,-76.44675], [17.73461,-76.41300],
+        [17.76304,-76.37924], [17.79147,-76.34547], [17.81989,-76.31169], [17.84830,-76.27790], [17.87670,-76.24410], [17.90510,-76.21029],
+        [17.93350,-76.17647], [17.96189,-76.14263], [17.99027,-76.10879], [18.01865,-76.07493], [18.04702,-76.04106], [18.07539,-76.00719],
+        [18.10375,-75.97330], [18.13210,-75.93940], [18.16045,-75.90549], [18.18879,-75.87157], [18.21713,-75.83763], [18.24545,-75.80369],
+        [18.27378,-75.76973], [18.30210,-75.73577], [18.33041,-75.70179], [18.35871,-75.66780], [18.38701,-75.63381], [18.41531,-75.59979],
+        [18.44360,-75.56577], [18.47188,-75.53174], [18.50015,-75.49770], [18.52842,-75.46364], [18.55669,-75.42957], [18.58494,-75.39550],
+        [18.61319,-75.36141], [18.64144,-75.32731], [18.66968,-75.29320], [18.69791,-75.25907], [18.72614,-75.22494], [18.75436,-75.19079],
+        [18.78257,-75.15664], [18.81078,-75.12247], [18.83898,-75.08829], [18.86718,-75.05410], [18.89537,-75.01989], [18.92355,-74.98568],
+        [18.95173,-74.95145], [18.97990,-74.91721], [19.00806,-74.88296], [19.03622,-74.84870], [19.06437,-74.81443], [19.09252,-74.78015],
+        [19.12066,-74.74585], [19.14879,-74.71154], [19.17691,-74.67722], [19.20503,-74.64289], [19.23315,-74.60855], [19.26125,-74.57420],
+        [19.28936,-74.53983], [19.31745,-74.50545], [19.34554,-74.47106], [19.37362,-74.43666], [19.40169,-74.40225], [19.42976,-74.36782],
+        [19.45782,-74.33338], [19.48588,-74.29893], [19.51393,-74.26447], [19.54197,-74.23000], [19.57001,-74.19551], [19.59803,-74.16102],
+        [19.62606,-74.12651], [19.65407,-74.09199], [19.68208,-74.05745], [19.71009,-74.02291], [19.73808,-73.98835], [19.76607,-73.95378],
+        [19.79405,-73.91920], [19.82203,-73.88461], [19.85000,-73.85000], [19.89265,-73.85146], [19.93529,-73.85292], [19.97794,-73.85437],
+        [20.02059,-73.85583], [20.06324,-73.85729], [20.10588,-73.85876], [20.14853,-73.86022], [20.19118,-73.86168], [20.23382,-73.86314],
+        [20.27647,-73.86461], [20.31912,-73.86607], [20.36177,-73.86754], [20.40441,-73.86901], [20.44706,-73.87047], [20.48971,-73.87194],
+        [20.53235,-73.87341], [20.57500,-73.87488], [20.61765,-73.87635], [20.66030,-73.87782], [20.70294,-73.87930], [20.74559,-73.88077],
+        [20.78824,-73.88224], [20.83088,-73.88372], [20.87353,-73.88519], [20.91618,-73.88667], [20.95882,-73.88815], [21.00147,-73.88963],
+        [21.04412,-73.89111], [21.08677,-73.89259], [21.12941,-73.89407], [21.17206,-73.89555], [21.21471,-73.89703], [21.25735,-73.89852],
+        [21.30000,-73.90000], [21.31986,-73.94090], [21.33971,-73.98180], [21.35955,-74.02272], [21.37938,-74.06365], [21.39920,-74.10459],
+        [21.41901,-74.14554], [21.43881,-74.18651], [21.45861,-74.22748], [21.47839,-74.26847], [21.49816,-74.30946], [21.51792,-74.35047],
+        [21.53767,-74.39149], [21.55741,-74.43252], [21.57714,-74.47356], [21.59686,-74.51461], [21.61657,-74.55567], [21.63627,-74.59675],
+        [21.65596,-74.63783], [21.67564,-74.67893], [21.69531,-74.72004], [21.71497,-74.76116], [21.73462,-74.80229], [21.75426,-74.84343],
+        [21.77389,-74.88458], [21.79351,-74.92575], [21.81312,-74.96692], [21.83272,-75.00811], [21.85231,-75.04931], [21.87189,-75.09052],
+        [21.89146,-75.13174], [21.91101,-75.17297], [21.93056,-75.21421], [21.95010,-75.25547], [21.96963,-75.29673], [21.98914,-75.33801],
+        [22.00865,-75.37930], [22.02815,-75.42060], [22.04763,-75.46191], [22.06711,-75.50324], [22.08657,-75.54457], [22.10603,-75.58592],
+        [22.12547,-75.62727], [22.14491,-75.66864], [22.16433,-75.71002], [22.18374,-75.75141], [22.20314,-75.79281], [22.22254,-75.83423],
+        [22.24192,-75.87565], [22.26129,-75.91709], [22.28065,-75.95854], [22.30000,-76.00000], [22.31254,-76.04471], [22.32507,-76.08942],
+        [22.33759,-76.13414], [22.35010,-76.17887], [22.36259,-76.22361], [22.37507,-76.26836], [22.38754,-76.31311], [22.40000,-76.35787],
+        [22.41244,-76.40264], [22.42487,-76.44742], [22.43729,-76.49221], [22.44970,-76.53700], [22.46210,-76.58180], [22.47448,-76.62661],
+        [22.48685,-76.67143], [22.49921,-76.71626], [22.51155,-76.76109], [22.52389,-76.80593], [22.53621,-76.85078], [22.54851,-76.89564],
+        [22.56081,-76.94051], [22.57309,-76.98538], [22.58536,-77.03026], [22.59762,-77.07515], [22.60987,-77.12005], [22.62210,-77.16496],
+        [22.63432,-77.20987], [22.64653,-77.25479], [22.65873,-77.29972], [22.67091,-77.34466], [22.68308,-77.38961], [22.69524,-77.43456],
+        [22.70738,-77.47952], [22.71952,-77.52449], [22.73164,-77.56947], [22.74375,-77.61446], [22.75584,-77.65945], [22.76792,-77.70445],
+        [22.77999,-77.74946], [22.79205,-77.79448], [22.80410,-77.83951], [22.81613,-77.88454], [22.82815,-77.92958], [22.84016,-77.97463],
+        [22.85215,-78.01969], [22.86413,-78.06476], [22.87610,-78.10983], [22.88806,-78.15491], [22.90000,-78.20000], [22.90790,-78.24553],
+        [22.91579,-78.29108], [22.92367,-78.33662], [22.93153,-78.38217], [22.93938,-78.42773], [22.94722,-78.47329], [22.95505,-78.51886],
+        [22.96286,-78.56443], [22.97066,-78.61000], [22.97844,-78.65559], [22.98622,-78.70117], [22.99398,-78.74677], [23.00172,-78.79237],
+        [23.00946,-78.83797], [23.01718,-78.88358], [23.02488,-78.92919], [23.03258,-78.97481], [23.04026,-79.02043], [23.04793,-79.06606],
+        [23.05558,-79.11170], [23.06322,-79.15734], [23.07085,-79.20298], [23.07847,-79.24863], [23.08607,-79.29429], [23.09366,-79.33995],
+        [23.10124,-79.38562], [23.10880,-79.43129], [23.11635,-79.47696], [23.12389,-79.52264], [23.13141,-79.56833], [23.13892,-79.61402],
+        [23.14642,-79.65972], [23.15391,-79.70542], [23.16138,-79.75112], [23.16883,-79.79684], [23.17628,-79.84255], [23.18371,-79.88828],
+        [23.19113,-79.93400], [23.19853,-79.97973], [23.20593,-80.02547], [23.21330,-80.07121], [23.22067,-80.11696], [23.22802,-80.16271],
+        [23.23536,-80.20847], [23.24269,-80.25423], [23.25000,-80.30000], [23.26572,-80.25633], [23.28142,-80.21264], [23.29711,-80.16895],
+        [23.31279,-80.12525], [23.32846,-80.08153], [23.34411,-80.03781], [23.35976,-79.99407], [23.37539,-79.95033], [23.39101,-79.90657],
+        [23.40662,-79.86281], [23.42221,-79.81903], [23.43779,-79.77525], [23.45336,-79.73145], [23.46892,-79.68764], [23.48447,-79.64383],
+        [23.50000,-79.60000], [23.54075,-79.58898], [23.58150,-79.57795], [23.62225,-79.56692], [23.66300,-79.55588], [23.70375,-79.54483],
+        [23.74449,-79.53377], [23.78524,-79.52271], [23.82599,-79.51164], [23.86673,-79.50057], [23.90748,-79.48949], [23.94822,-79.47840],
+        [23.98896,-79.46730], [24.02970,-79.45620], [24.07044,-79.44509], [24.11118,-79.43397], [24.15192,-79.42284], [24.19266,-79.41171],
+        [24.23340,-79.40057], [24.27414,-79.38943], [24.31487,-79.37827], [24.35561,-79.36711], [24.39634,-79.35595], [24.43707,-79.34477],
+        [24.47781,-79.33359], [24.51854,-79.32240], [24.55927,-79.31120], [24.60000,-79.30000], [24.64002,-79.31588], [24.68004,-79.33176],
+        [24.72006,-79.34766], [24.76007,-79.36356], [24.80009,-79.37948], [24.84010,-79.39541], [24.88011,-79.41134], [24.92012,-79.42729],
+        [24.96012,-79.44325], [25.00013,-79.45922], [25.04013,-79.47520], [25.08013,-79.49118], [25.12013,-79.50718], [25.16013,-79.52319],
+        [25.20013,-79.53921], [25.24012,-79.55524], [25.28012,-79.57129], [25.32011,-79.58734], [25.36010,-79.60340], [25.40009,-79.61947],
+        [25.44007,-79.63556], [25.48006,-79.65165], [25.52004,-79.66776], [25.56002,-79.68387], [25.60000,-79.70000], [25.63468,-79.72882],
+        [25.66935,-79.75765], [25.70402,-79.78651], [25.73869,-79.81538], [25.77334,-79.84426], [25.80799,-79.87317], [25.84264,-79.90208],
+        [25.87728,-79.93102], [25.91191,-79.95998], [25.94654,-79.98895], [25.98117,-80.01793], [26.01578,-80.04694], [26.05039,-80.07596],
+        [26.08500,-80.10500]
+            ],
+            /* Northern passage from the Columbia River bar up the British Columbia coast, across the Gulf of Alaska, along the Aleutian chain through Unimak Pass, up the Bering Sea to the Bering Strait, then north across the Arctic Ocean; the line ends at 89.9 N (North Pole track). */
+            oceanNP: [
+        [46.24927,-124.08614], [47.30000,-125.20000], [49.30000,-127.60000], [51.50000,-130.50000], [51.70769,-130.75385], [52.50186,-131.83060],
+        [52.89760,-132.30397], [53.57692,-133.03846], [54.20000,-133.80000], [56.60000,-136.20000], [58.60000,-139.30000], [59.22222,-143.03333],
+        [59.26000,-144.00000], [58.90000,-148.50000], [58.15625,-151.56250], [58.11636,-152.10460], [57.99241,-152.74008], [57.99197,-153.25499],
+        [57.96431,-153.56425], [57.82698,-153.94888], [57.68265,-154.28771], [57.30625,-155.06250], [57.20000,-155.50000], [56.55714,-157.64286],
+        [56.20646,-158.23181], [56.03538,-158.54884], [55.88146,-159.05299], [55.60409,-159.69901], [55.49343,-160.48931], [55.16062,-161.95624],
+        [54.95554,-162.65592], [54.67540,-163.03871], [54.58103,-163.57745], [54.36006,-164.58282], [54.43914,-164.90529], [54.52620,-164.94494],
+        [54.97500,-165.30000], [55.30000,-166.00000], [56.80000,-167.50000], [59.00000,-168.80000], [61.50000,-169.00000], [62.88889,-169.27778],
+        [63.12630,-168.85479], [63.29152,-168.67526], [63.72222,-169.44444], [64.00000,-169.50000], [65.85000,-168.85000], [67.50000,-168.70000],
+        [69.50000,-169.50000], [71.30000,-170.50000], [73.50000,-173.00000], [76.00000,-176.00000], [79.00000,-179.00000], [82.00000,-182.00000],
+        [85.00000,-186.00000], [89.90000,-192.00000]
             ]
           };
           /* One entry per destination track. The switcher above the map swaps
@@ -1787,123 +1954,83 @@
               ]
             },
             sandiego: {
-              label: "San Diego",
-              totalMi: 1831,
-              totalLabel: "1,831",
-              totalText: "about 1,831 mi (2,947 km) of river and ocean",
-              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, then down the Pacific coast to San Diego, California, with milestone markers and both boats on the Payette River",
+              label: "San Diego, California",
+              totalMi: 1828.0,
+              totalLabel: "1,828",
+              totalText: "1,828 mi (2,942 km) of river and ocean",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and down the Pacific coast to San Diego, California, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
-                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
                 {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
                 {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
                 {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
                 {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
-                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.4421, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
                 {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
-                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.2053, lng:-119.03199, note:"The Snake meets the Columbia River."},
                 {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
-                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
-                {name:"Oregon coast", miles:"about 960", lat:43.0, lng:-124.5, note:"Down the Oregon coast in open Pacific water."},
-                {name:"San Francisco", miles:"about 1,337", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
-                {name:"Southern California Bight", miles:"about 1,619", lat:34.0, lng:-120.5, note:"The curve of the Southern California coast."},
-                {name:"San Diego", miles:"1,831", lat:32.715, lng:-117.161, note:"The finish line: San Diego, California.", finish:true}
-              ]
-            },
-            northpole: {
-              label: "North Pole",
-              totalMi: 4567,
-              totalLabel: "4,567",
-              totalText: "about 4,567 mi (7,350 km) of river, coast, and Arctic ocean",
-              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, up the Alaska coast, through the Bering Strait, and across the Arctic Ocean to the North Pole, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
-              milestones: [
-                {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
-                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
-                {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
-                {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
-                {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
-                {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
-                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
-                {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
-                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
-                {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
-                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
-                {name:"Inside Passage", miles:"about 977", lat:49.0, lng:-127.0, note:"North along the British Columbia coast. This track follows the water north: rivers to the Pacific, up the Alaska coast, through the Bering Strait, and across the Arctic Ocean."},
-                {name:"Southeast Alaska", miles:"about 1,463", lat:55.0, lng:-133.0, note:"The island channels of Southeast Alaska."},
-                {name:"Juneau", miles:"about 1,697", lat:58.3, lng:-134.4, note:"Alaska's capital, reachable only by water and air."},
-                {name:"Gulf of Alaska", miles:"about 1,959", lat:60.0, lng:-141.0, note:"Across the top of the Gulf of Alaska."},
-                {name:"Nome", miles:"about 2,695", lat:64.5, lng:-161.9, note:"The Bering Sea town at the end of the Iditarod trail."},
-                {name:"Bering Strait", miles:"about 2,893", lat:65.8, lng:-168.0, note:"The narrow water between Alaska and Russia."},
-                {name:"Arctic coast", miles:"about 3,321", lat:72.0, lng:-168.0, note:"Into the Arctic Ocean, north of Alaska."},
-                {name:"High Arctic", miles:"about 3,875", lat:80.0, lng:-170.0, note:"Open Arctic Ocean, far from any shore."},
-                {name:"North Pole", miles:"4,567", lat:90.0, lng:0.0, note:"The finish line: the North Pole, the top of the world.", finish:true}
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.2182, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"San Francisco (offshore)", miles:"about 1,335", lat:37.55, lng:-123.05, note:"Offshore from the Golden Gate."},
+                {name:"Los Angeles (offshore)", miles:"about 1,700", lat:33.75, lng:-118.95, note:"Offshore from San Pedro."},
+                {name:"San Diego, California", miles:"1,828", lat:32.715, lng:-117.161, note:"", finish:true}
               ]
             },
             fortlauderdale: {
-              label: "Fort Lauderdale, Florida",
-              totalMi: 6155,
-              totalLabel: "6,155",
-              totalText: "about 6,155 mi (9,906 km) of river and ocean via the Panama Canal",
+              label: "Fort Lauderdale, FL",
+              totalMi: 6912.3,
+              totalLabel: "6,912.3",
+              totalText: "6,912.3 mi (11,124 km) of river, canal, and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, down the Pacific coast, through the Panama Canal, and across the Caribbean to Fort Lauderdale, Florida, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
-                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
                 {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
                 {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
                 {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
                 {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
-                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.4421, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
                 {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
-                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.2053, lng:-119.03199, note:"The Snake meets the Columbia River."},
                 {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
-                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
-                {name:"San Francisco", miles:"about 1,323", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
-                {name:"San Diego", miles:"about 1,781", lat:32.715, lng:-117.161, note:"Down the California coast to San Diego."},
-                {name:"Baja / Cabo", miles:"about 2,582", lat:23.0, lng:-110.0, note:"Around the tip of the Baja California peninsula."},
-                {name:"Acapulco", miles:"about 3,361", lat:16.9, lng:-99.9, note:"Down the Mexican Pacific coast."},
-                {name:"Panama Canal, Pacific entrance", miles:"about 4,835", lat:8.95, lng:-79.57, note:"Balboa, the Pacific entrance to the Panama Canal."},
-                {name:"Panama Canal, Caribbean entrance", miles:"about 4,871", lat:9.35, lng:-79.9, note:"Colon, the Caribbean end of the Panama Canal."},
-                {name:"Jamaica / Caribbean", miles:"about 5,523", lat:18.0, lng:-76.0, note:"Across the Caribbean Sea, south of Jamaica."},
-                {name:"Straits of Florida", miles:"about 5,936", lat:23.0, lng:-79.5, note:"The fast water between Cuba and Florida."},
-                {name:"Fort Lauderdale", miles:"6,155", lat:26.122, lng:-80.137, note:"The finish line: Fort Lauderdale, Florida.", finish:true}
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.2182, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"San Francisco (offshore)", miles:"about 1,335", lat:37.55, lng:-123.05, note:"Offshore from the Golden Gate."},
+                {name:"Los Angeles (offshore)", miles:"about 1,680", lat:33.71429, lng:-119.35714, note:"Offshore from San Pedro."},
+                {name:"Baja tip (Cabo San Lucas, offshore)", miles:"about 2,685", lat:22.84926, lng:-110.01066, note:""},
+                {name:"Panama Canal, Pacific entrance (Balboa)", miles:"about 5,230", lat:8.953, lng:-79.566, note:""},
+                {name:"Gatun Lake", miles:"about 5,255", lat:9.16018, lng:-79.81569, note:"Inside the Panama Canal"},
+                {name:"Colon (canal complete)", miles:"about 5,275", lat:9.354, lng:-79.905, note:"The canal's Caribbean end."},
+                {name:"Windward Passage", miles:"about 6,135", lat:19.85, lng:-73.85, note:"Between Cuba and Hispaniola"},
+                {name:"Fort Lauderdale (Port Everglades)", miles:"6,912.3", lat:26.085, lng:-80.105, note:"", finish:true}
               ]
             },
-            nyc: {
-              label: "New York City",
-              totalMi: 7321,
-              totalLabel: "7,321",
-              totalText: "about 7,321 mi (11,782 km), rivers first: down the Snake and Columbia, through the Panama Canal, and up the Hudson",
-              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, through the Panama Canal, and up the East Coast and the Hudson River to New York City, with milestone markers and both boats on the Payette River",
+            northpole: {
+              label: "The North Pole",
+              totalMi: 5360.8,
+              totalLabel: "5,360.8",
+              totalText: "5,360.8 mi (8,627 km) of river and ocean",
+              ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, then north up the Pacific coast, through the Bering Strait, and across the Arctic Ocean to the North Pole, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Falk Bridge, 2.8 mi ahead", Bryon: "Falk Bridge, 6.7 mi ahead" },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
-                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
+                {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
                 {name:"Fifty-two Bridge", miles:"19", lat:43.97424, lng:-116.76997, note:"The SH 52 bridge east of New Plymouth."},
                 {name:"Blacks Bridge", miles:"21", lat:43.99058, lng:-116.79594, note:"The US 30 bridge north of New Plymouth."},
                 {name:"Birding Island", miles:"23", lat:44.00753, lng:-116.81718, note:"Payette River WMA."},
                 {name:"Snake River confluence", miles:"30", lat:44.04152, lng:-116.92545, note:"The Payette meets the Snake River."},
-                {name:"Hells Canyon", miles:"about 170", lat:45.44210, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
+                {name:"Hells Canyon", miles:"about 170", lat:45.4421, lng:-116.58891, note:"The Snake runs through the deepest river gorge in North America."},
                 {name:"Lewiston", miles:"about 280", lat:46.41682, lng:-117.03541, note:"Where the Snake meets the Clearwater."},
-                {name:"Tri-Cities", miles:"about 420", lat:46.20530, lng:-119.03199, note:"The Snake meets the Columbia River."},
+                {name:"Tri-Cities", miles:"about 420", lat:46.2053, lng:-119.03199, note:"The Snake meets the Columbia River."},
                 {name:"Portland", miles:"about 640", lat:45.60948, lng:-122.65181, note:"Down the Columbia to the Rose City."},
-                {name:"Astoria / Pacific", miles:"about 735", lat:46.21820, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
-                {name:"San Francisco", miles:"about 1,323", lat:37.774, lng:-122.419, note:"Past the Golden Gate on the California coast."},
-                {name:"San Diego", miles:"about 1,781", lat:32.715, lng:-117.161, note:"Down the California coast to San Diego."},
-                {name:"Baja / Cabo", miles:"about 2,582", lat:23.0, lng:-110.0, note:"Around the tip of the Baja California peninsula."},
-                {name:"Acapulco", miles:"about 3,361", lat:16.9, lng:-99.9, note:"Down the Mexican Pacific coast."},
-                {name:"Panama Canal, Pacific entrance", miles:"about 4,835", lat:8.95, lng:-79.57, note:"Balboa, the Pacific entrance to the Panama Canal."},
-                {name:"Panama Canal, Caribbean entrance", miles:"about 4,871", lat:9.35, lng:-79.9, note:"Colon, the Caribbean end of the Panama Canal."},
-                {name:"Jamaica / Caribbean", miles:"about 5,523", lat:18.0, lng:-76.0, note:"Across the Caribbean Sea, south of Jamaica."},
-                {name:"Straits of Florida", miles:"about 5,936", lat:23.0, lng:-79.5, note:"The fast water between Cuba and Florida."},
-                {name:"Fort Lauderdale", miles:"about 6,155", lat:26.122, lng:-80.137, note:"Up the Florida coast, still heading north. Rivers first where the water allows: this track starts on the Payette, Snake, and Columbia rivers and finishes on the Hudson."},
-                {name:"Savannah coast", miles:"about 6,562", lat:32.0, lng:-80.5, note:"Off the Georgia coast near Savannah."},
-                {name:"Cape Hatteras", miles:"about 6,916", lat:35.2, lng:-75.7, note:"Around Cape Hatteras, North Carolina."},
-                {name:"Chesapeake Bay", miles:"about 7,041", lat:37.0, lng:-76.0, note:"Past the mouth of Chesapeake Bay."},
-                {name:"New Jersey coast", miles:"about 7,220", lat:39.3, lng:-74.5, note:"Up the New Jersey coast toward New York Harbor."},
-                {name:"New York City", miles:"7,321", lat:40.713, lng:-74.006, note:"The finish line: New York City. The last leg runs up the Hudson River.", finish:true}
+                {name:"Astoria / Pacific", miles:"about 735", lat:46.2182, lng:-123.83784, note:"The Columbia reaches the Pacific Ocean."},
+                {name:"Vancouver Island (offshore)", miles:"about 975", lat:49.3, lng:-127.6, note:"Offshore from Vancouver Island."},
+                {name:"Gulf of Alaska", miles:"about 1,915", lat:59.22222, lng:-143.03333, note:"Across the Gulf of Alaska."},
+                {name:"Aleutian chain (Unimak Pass)", miles:"about 2,830", lat:54.5262, lng:-164.94494, note:"Into the Bering Sea"},
+                {name:"Bering Strait", miles:"about 3,670", lat:65.85, lng:-168.85, note:"Between Alaska and Russia."},
+                {name:"Arctic Ocean", miles:"about 4,210", lat:73.5, lng:-173.0, note:"North across the Arctic Ocean."},
+                {name:"North Pole", miles:"5,360.8", lat:89.9, lng:-192.0, note:"The line ends at 89.9 N, as close to the pole as the map handles cleanly", finish:true}
               ]
             }
           };
@@ -1934,24 +2061,15 @@
           }
           var bendRoute = stemRoute.slice(0, DESTINATIONS.bend.stemPoints)
             .concat(D.columbiaSouthChannel, D.deschutes.slice(1));
-          function chainRoute(points, segN){
-            var out = [], i, arc;
-            for(i=0; i<points.length-1; i++){
-              arc = gcArc(points[i], points[i+1], segN || 16);
-              out = out.concat(out.length ? arc.slice(1) : arc);
-            }
-            return out;
-          }
-          var ASTORIA = [46.218, -123.838];
-          var flPoints = [ASTORIA, [37.774,-122.419], [32.715,-117.161], [23.0,-110.0], [16.9,-99.9], [8.95,-79.57], [9.35,-79.9], [18.0,-76.0], [23.0,-79.5], [26.122,-80.137]];
           var ROUTES = {
             shanghai: stemRoute.concat(ocean.slice(1)),
             bend: bendRoute,
-            sandiego: stemRoute.concat(chainRoute([ASTORIA, [43.0,-124.5], [37.774,-122.419], [34.0,-120.5], [32.715,-117.161]], 16).slice(1)),
-            northpole: stemRoute.concat(chainRoute([ASTORIA, [49.0,-127.0], [55.0,-133.0], [58.3,-134.4], [60.0,-141.0], [64.5,-161.9], [65.8,-168.0], [72.0,-168.0], [80.0,-170.0], [90.0, 0.0]], 16).slice(1)),
-            fortlauderdale: stemRoute.concat(chainRoute(flPoints, 16).slice(1)),
-            nyc: stemRoute.concat(chainRoute(flPoints.concat([[32.0,-80.5], [35.2,-75.7], [37.0,-76.0], [39.3,-74.5], [40.713,-74.006]]), 16).slice(1))
+            sandiego: stemRoute.concat(D.oceanSD.slice(1)),
+            fortlauderdale: stemRoute.concat(D.oceanFLPacific.slice(1), D.canalPanama.slice(1), D.oceanFLCarib),
+            northpole: stemRoute.concat(D.oceanNP.slice(1))
           };
+          var DEST_ORDER = ["shanghai", "bend", "sandiego", "fortlauderdale", "northpole"];
+          var currentDest = "shanghai";
 
           var map = L.map("raceMap", {worldCopyJump:true, scrollWheelZoom:false});
           map.attributionControl.setPrefix(false);
@@ -1987,24 +2105,29 @@
             html += "<div><b>Together:</b> " + fmtNum(together, 2) + " mi rowed &middot; " +
               (together / dest.totalMi * 100).toFixed(2) + "% of the way &middot; " +
               fmtNum(dest.totalMi - together, 1) + " mi to go</div>";
-            if(together > 0 && dest.totalMi > together){
-              var startDay = new Date(2026, 11, 11);
-              var nowD = new Date();
-              var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
-              var daysElapsed = Math.max(1, Math.round((todayD - startDay) / 86400000));
-              var pace = together / daysElapsed;
-              if(pace > 0){
-                var daysRemain = (dest.totalMi - together) / pace;
-                var etaD = new Date(todayD.getTime() + daysRemain * 86400000);
-                var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-                html += "<div>Estimated arrival (together, at the current pace of " + pace.toFixed(1) +
-                  " mi a day since Dec 11): about " + monthNames[etaD.getMonth()] + " " + etaD.getFullYear() + "</div>";
-              }
+            /* Estimated arrivals: per person only, at each rower's average
+               miles per week since the race start (Dec 11, 2026). Computed
+               live from the current standings, so the estimates update
+               themselves between standings pushes. */
+            var raceStart = new Date(2026, 11, 11);
+            var today = new Date();
+            var elapsedDays = Math.max(1, Math.floor((today - raceStart) / 86400000));
+            var weeksElapsed = elapsedDays / 7;
+            var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            function etaText(mi){
+              if(mi >= dest.totalMi) return "Arrived";
+              var avgWk = mi / weeksElapsed;
+              if(!(avgWk > 0)) return "not yet";
+              var eta = new Date(today.getTime() + (dest.totalMi - mi) / avgWk * 7 * 86400000);
+              if((eta - today) / 86400000 < 90) return MONTHS[eta.getMonth()] + " " + eta.getDate() + ", " + eta.getFullYear();
+              return MONTHS[eta.getMonth()] + " " + eta.getFullYear();
             }
+            var etaParts = [];
+            D.boats.forEach(function(b){ etaParts.push(b.name + ": " + etaText(parseFloat(b.mi))); });
+            html += "<div><b>Estimated arrival</b> (at each rower's average miles per week): " + etaParts.join(" &middot; ") + "</div>";
             document.getElementById("raceDestInfo").innerHTML = html;
           }
 
-          var DEST_BTN = {shanghai:"destShanghai", bend:"destBend", sandiego:"destSanDiego", northpole:"destNorthPole", fortlauderdale:"destFortLauderdale", nyc:"destNYC"};
           function setDestination(id){
             var dest = DESTINATIONS[id];
             var route = ROUTES[id];
@@ -2020,10 +2143,10 @@
               }
             });
             destBounds = L.latLngBounds(route);
-            Object.keys(DEST_BTN).forEach(function(k){
-              var el = document.getElementById(DEST_BTN[k]);
-              if(el) el.classList.toggle("active", k === id);
-            });
+            currentDest = id;
+            document.getElementById("destSelect").value = id;
+            document.getElementById("destCount").textContent =
+              "Destination " + (DEST_ORDER.indexOf(id) + 1) + " of " + DEST_ORDER.length;
             document.getElementById("raceMap").setAttribute("aria-label", dest.ariaLabel);
             renderDestInfo(dest);
           }
@@ -2046,10 +2169,13 @@
           showBoats();
           document.getElementById("raceMapAll").addEventListener("click", function(){ map.fitBounds(destBounds, {padding:[24,24]}); });
           document.getElementById("raceMapBoats").addEventListener("click", showBoats);
-          Object.keys(DEST_BTN).forEach(function(k){
-            var el = document.getElementById(DEST_BTN[k]);
-            if(el) el.addEventListener("click", function(){ setDestination(k); });
-          });
+          document.getElementById("destSelect").addEventListener("change", function(){ setDestination(this.value); });
+          function stepDest(dir){
+            var i = DEST_ORDER.indexOf(currentDest);
+            setDestination(DEST_ORDER[(i + dir + DEST_ORDER.length) % DEST_ORDER.length]);
+          }
+          document.getElementById("destPrev").addEventListener("click", function(){ stepDest(-1); });
+          document.getElementById("destNext").addEventListener("click", function(){ stepDest(1); });
           window.addEventListener("load", function(){ setTimeout(function(){ map.invalidateSize(); }, 350); });
         })();
         </script>
