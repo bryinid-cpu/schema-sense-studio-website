@@ -2475,7 +2475,7 @@
   var base = "https://abacus.jasoncameron.dev";
   var counted = false;
   try { counted = sessionStorage.getItem("sss-counted") === "1"; } catch(e) {}
-  var url = base + (counted ? "/get/schemasensestudio/visits" : "/hit/schemasensestudio/visits");
+  var url = base + (counted ? "/get/schemasensestudio/visits-v2" : "/hit/schemasensestudio/visits-v2");
   fetch(url).then(function(r){ return r.json(); }).then(function(d){
     if(d && typeof d.value === "number" && d.value >= 0){
       el.textContent = d.value.toLocaleString("en-US");
