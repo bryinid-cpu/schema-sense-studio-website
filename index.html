@@ -2422,6 +2422,7 @@
   </div>
   <div class="wrap" style="margin-top:14px">
     <span>&copy; 2026 Schema Sense Studio LLC. All rights reserved.</span>
+    <span id="visitCounter" style="display:block;margin-top:6px;color:var(--muted)">Visits: <span id="visitCount">&hellip;</span></span>
   </div>
 </footer>
 
@@ -2464,6 +2465,29 @@
     }, { threshold: 0.08 });
     items.forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var el = document.getElementById("visitCount");
+  if(!el) return;
+  var base = "https://abacus.jasoncameron.dev";
+  var counted = false;
+  try { counted = sessionStorage.getItem("sss-counted") === "1"; } catch(e) {}
+  var url = base + (counted ? "/get/schemasensestudio/visits" : "/hit/schemasensestudio/visits");
+  fetch(url).then(function(r){ return r.json(); }).then(function(d){
+    if(d && typeof d.value === "number" && d.value >= 0){
+      el.textContent = d.value.toLocaleString("en-US");
+      if(!counted){ try { sessionStorage.setItem("sss-counted","1"); } catch(e) {} }
+    } else {
+      var wrap = document.getElementById("visitCounter");
+      if(wrap) wrap.style.display = "none";
+    }
+  }).catch(function(){
+    var wrap = document.getElementById("visitCounter");
+    if(wrap) wrap.style.display = "none";
+  });
 })();
 </script>
 </body>
