@@ -47,11 +47,14 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;color:var(--body);
-    background:
-      radial-gradient(1100px 520px at 50% -60px,rgba(46,127,232,.20),transparent 68%),
-      radial-gradient(900px 600px at 100% 38%,rgba(21,155,216,.07),transparent 65%),
-      radial-gradient(900px 700px at 0% 72%,rgba(11,42,91,.16),transparent 65%),
-      var(--bg);
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(3,5,9,.46),rgba(3,5,9,.58)),
+      url("assets/wave-bg.webp");
+    background-size:cover;
+    background-position:center top;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
     font-family:var(--font);font-size:17px;line-height:1.65;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }

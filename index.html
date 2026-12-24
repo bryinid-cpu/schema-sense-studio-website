@@ -48,24 +48,14 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;color:var(--body);
-    /* Flowing 3D wave background, pure CSS, no image file, no extra download.
-       Built only from the site palette: deep blue, blue, sky, cyan, purple on near black.
-       Highlight and shadow arcs sit side by side to give the wave ridges their depth.
-       Kept dim on purpose: every content panel on the page is solid, so text never sits on the bright parts. */
-    background:
-      radial-gradient(1100px 520px at 50% -60px,rgba(46,127,232,.20),transparent 68%),
-      radial-gradient(ellipse 90% 42% at 108% 16%,rgba(124,58,237,.26),transparent 62%),
-      radial-gradient(ellipse 95% 46% at 112% 20%,rgba(2,4,10,.42),transparent 64%),
-      radial-gradient(ellipse 105% 50% at -14% 34%,rgba(61,148,245,.27),transparent 60%),
-      radial-gradient(ellipse 105% 50% at -18% 38%,rgba(2,4,10,.40),transparent 62%),
-      radial-gradient(ellipse 120% 55% at 55% 58%,rgba(11,42,91,.38),transparent 66%),
-      radial-gradient(ellipse 90% 44% at 115% 76%,rgba(31,182,232,.20),transparent 60%),
-      radial-gradient(ellipse 95% 46% at 118% 80%,rgba(2,4,10,.38),transparent 62%),
-      radial-gradient(ellipse 100% 48% at -12% 96%,rgba(46,107,255,.24),transparent 60%),
-      radial-gradient(900px 600px at 100% 38%,rgba(21,155,216,.07),transparent 65%),
-      radial-gradient(900px 700px at 0% 72%,rgba(11,42,91,.16),transparent 65%),
-      var(--bg);
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(3,5,9,.46),rgba(3,5,9,.58)),
+      url("assets/wave-bg.webp");
+    background-size:cover;
+    background-position:center top;
     background-attachment:fixed;
+    background-repeat:no-repeat;
     font-family:var(--font);font-size:17px;line-height:1.65;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
@@ -2515,28 +2505,41 @@
       <div class="spotlight rv">
         <div class="sc">
           <p class="label" style="margin-bottom:12px">Schema Sense Studio News</p>
-          <span class="pill avail"><i></i>Published Dec 15, 2026</span>
-          <h3>Oh Snap! Book 2 is published: Just a Little, or Not</h3>
+          <span class="pill avail"><i></i>Now on Amazon</span>
+          <h3>The first two Oh Snap! books are published, with more to come</h3>
           <p>
-            The second book in the Oh Snap! series is out on Amazon. Chuck Ball finally tells Becky
-            the truth: one snap of his fingers stops the whole world, and only he keeps moving through
-            the frozen silence he calls Fime. To his astonishment, she believes him. Then she does the
-            one thing he never expected: she asks to see it.
+            The Oh Snap! series has begun. In Book 1, <strong>The Unexpected Ball</strong>, grocery
+            store janitor Chuck Ball discovers that one snap of his fingers stops the whole world,
+            and only he keeps moving through the frozen silence he calls Fime.
           </p>
           <p>
-            Now the power that was his secret has a witness, and together they learn its laws, its
-            costs, and the question underneath all the others: how much of this power is it right
-            to use? Just a little, or not?
+            In Book 2, <strong>Just a Little, or Not</strong>, Chuck finally tells Becky the truth,
+            and she believes him. Then she does the one thing he never expected: she asks to see
+            it. Now the power that was his secret has a witness, and together they learn its laws,
+            its costs, and how much of it is right to use.
           </p>
           <p class="meta" style="color:var(--muted);font-size:.9rem;margin:0">
-            Book 2 of the Oh Snap! series, by Bryon D. Scott. Kindle ebook $2.99 and paperback $9.99, on Amazon now. Book 1, The Unexpected Ball, is available there too.
+            Book 1, The Unexpected Ball, and Book 2, Just a Little, or Not, by Bryon D. Scott.
+            Each is $2.99 on Kindle and $9.99 in paperback, on Amazon now. These are the first
+            two books in the series, and more are to come.
           </p>
-          <a class="btn primary store" href="https://a.co/d/0gjhCGZd" target="_blank" rel="noopener">Get Oh Snap! Book 2 on Amazon</a>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn primary store" href="https://a.co/d/0cDUCNCL" target="_blank" rel="noopener">Get Book 1 on Amazon</a>
+            <a class="btn primary store" href="https://a.co/d/0gjhCGZd" target="_blank" rel="noopener">Get Book 2 on Amazon</a>
+          </div>
         </div>
-        <figure>
-          <img src="assets/oh-snap-book2-cover.jpg" alt="Cover of Oh Snap! Book 2: Just a Little, or Not, by Bryon D. Scott">
+        <figure style="max-width:600px;background:none;box-shadow:none">
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div style="flex:1">
+              <img src="assets/oh-snap-book1-cover.jpg" alt="Cover of Oh Snap! Book 1: The Unexpected Ball, by Bryon D. Scott" style="width:100%;height:auto;border-radius:12px">
+              <p style="text-align:center;color:var(--ink);font-weight:700;font-size:.92rem;margin:10px 0 0">Book 1: The Unexpected Ball</p>
+            </div>
+            <div style="flex:1">
+              <img src="assets/oh-snap-book2-cover.jpg" alt="Cover of Oh Snap! Book 2: Just a Little, or Not, by Bryon D. Scott" style="width:100%;height:auto;border-radius:12px">
+              <p style="text-align:center;color:var(--ink);font-weight:700;font-size:.92rem;margin:10px 0 0">Book 2: Just a Little, or Not</p>
+            </div>
+          </div>
         </figure>
-      
       </div>
     </div>
   </div>
@@ -2623,7 +2626,7 @@
         <article class="pillar rv">
           <div class="glyph " aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
           <h3>Written Sense</h3>
-          <p>Books and guides from real experience. The Options Training Guides are available now; Oh Snap! Book 1 is finished, Book 2 in draft.</p>
+          <p>Books and guides from real experience. The first two Oh Snap! books, The Unexpected Ball and Just a Little, or Not, are published on Amazon, with more to come.</p>
           <a class="wing-go" href="written-sense.html">Enter Written Sense &rarr;</a>
         </article>
         <article class="pillar rv">
