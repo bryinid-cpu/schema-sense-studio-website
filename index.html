@@ -48,11 +48,24 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;color:var(--body);
+    /* Flowing 3D wave background, pure CSS, no image file, no extra download.
+       Built only from the site palette: deep blue, blue, sky, cyan, purple on near black.
+       Highlight and shadow arcs sit side by side to give the wave ridges their depth.
+       Kept dim on purpose: every content panel on the page is solid, so text never sits on the bright parts. */
     background:
       radial-gradient(1100px 520px at 50% -60px,rgba(46,127,232,.20),transparent 68%),
+      radial-gradient(ellipse 90% 42% at 108% 16%,rgba(124,58,237,.26),transparent 62%),
+      radial-gradient(ellipse 95% 46% at 112% 20%,rgba(2,4,10,.42),transparent 64%),
+      radial-gradient(ellipse 105% 50% at -14% 34%,rgba(61,148,245,.27),transparent 60%),
+      radial-gradient(ellipse 105% 50% at -18% 38%,rgba(2,4,10,.40),transparent 62%),
+      radial-gradient(ellipse 120% 55% at 55% 58%,rgba(11,42,91,.38),transparent 66%),
+      radial-gradient(ellipse 90% 44% at 115% 76%,rgba(31,182,232,.20),transparent 60%),
+      radial-gradient(ellipse 95% 46% at 118% 80%,rgba(2,4,10,.38),transparent 62%),
+      radial-gradient(ellipse 100% 48% at -12% 96%,rgba(46,107,255,.24),transparent 60%),
       radial-gradient(900px 600px at 100% 38%,rgba(21,155,216,.07),transparent 65%),
       radial-gradient(900px 700px at 0% 72%,rgba(11,42,91,.16),transparent 65%),
       var(--bg);
+    background-attachment:fixed;
     font-family:var(--font);font-size:17px;line-height:1.65;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
