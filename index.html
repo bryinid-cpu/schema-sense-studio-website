@@ -651,6 +651,13 @@
              - DESTINATIONS.<id>.next: the next-checkpoint text per boat for
                that destination (identical while both boats are on the shared
                Payette stem; they diverge once a boat passes a turn).
+             - DESTINATIONS.<id>.boats: each boat's position ON THAT TRACK,
+               from walking that track's own route geometry to the boat's
+               miles (recompute on every standings update; the six stem
+               tracks share positions until a boat passes the track's turn,
+               and New York City's diverge at the Snake River junction,
+               walked mile 34.40). Switching destinations moves the boat
+               markers to these positions (site v74).
              - milestones and route arrays only change if a route changes.
              RACE_MAP_DATA holds the shared geometry: payette and
              snakeColumbia (the shared stem both destinations start with),
@@ -5958,6 +5965,7 @@
               totalText: "8,385 mi (13,494 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and across the Pacific Ocean to Shanghai, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5988,6 +5996,7 @@
                  from its mouth node to Bend. */
               stemPoints: 2735,
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6018,6 +6027,7 @@
                  the lake's lower reach to Chelan. */
               stemPoints: 2600,
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6041,6 +6051,7 @@
               totalText: "1,828 mi (2,942 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and down the Pacific coast to San Diego, California, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6065,6 +6076,7 @@
               totalText: "6,912.3 mi (11,124 km) of river, canal, and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, down the Pacific coast, through the Panama Canal, and across the Caribbean to Fort Lauderdale, Florida, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6094,6 +6106,7 @@
               totalText: "5,360.8 mi (8,627 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, then north up the Pacific coast, through the Bering Strait, and across the Arctic Ocean to the North Pole, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Hells Canyon, about 130.7 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.14723, -116.90174], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6121,6 +6134,7 @@
               totalText: "4,682.5 mi (7,536 km) of river and lake",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, up the Snake River, across Two Ocean Pass, down the Yellowstone, Missouri, Mississippi, Illinois, and Hudson rivers and across the Great Lakes and the Erie Canal to New York City, with milestone markers and both boats on the Payette River",
               next: { Gayle: "Twin Falls, about 241.6 mi ahead", Bryon: "Snake River confluence, 1.0 mi ahead" },
+              boats: { Gayle: [44.04356, -116.95666], Bryon: [44.03248, -116.91083] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -6210,8 +6224,12 @@
 
           /* The destination layer group holds the active track's route line
              and milestones; switching destinations rebuilds it. The boats
-             live outside the group: both tracks share the stem, so the
-             boats never move when the destination flips. */
+             live outside the group, and switching destinations MOVES them
+             to the selected track's own boat positions (dest.boats, walked
+             along that track's geometry). Before v74 the boats kept their
+             shared-stem positions on every track, which left Gayle visibly
+             off the New York City route: that track turns up the Snake at
+             the junction, and her stem position sits downstream of it. */
           var destLayer = L.layerGroup().addTo(map);
           var destBounds = null;
 
@@ -6275,22 +6293,58 @@
               "Destination " + (DEST_ORDER.indexOf(id) + 1) + " of " + DEST_ORDER.length;
             document.getElementById("raceMap").setAttribute("aria-label", dest.ariaLabel);
             renderDestInfo(dest);
+            D.boats.forEach(function(b){
+              boatMarkers[b.name].setLatLng(dest.boats[b.name]);
+              boatMarkers[b.name].setPopupContent("<b>" + b.name + "</b><br>" + b.mi + " mi rowed, " + b.rows + " rows logged<br>Next checkpoint: " + dest.next[b.name]);
+            });
           }
 
           /* One marker per boat: the name pill itself, anchored so the dot
              inside it sits exactly on the boat's coordinate (see .boat-tag). */
+          var boatMarkers = {};
           D.boats.forEach(function(b){
-            L.marker([b.lat, b.lng], {icon: L.divIcon({className:"boat-icon", html:"<div class=\"boat-tag " + b.cls + "\"><i></i>" + b.name + "</div>", iconSize:[0,0], iconAnchor:[0,0]})}).addTo(map)
+            boatMarkers[b.name] = L.marker([b.lat, b.lng], {icon: L.divIcon({className:"boat-icon", html:"<div class=\"boat-tag " + b.cls + "\"><i></i>" + b.name + "</div>", iconSize:[0,0], iconAnchor:[0,0]})}).addTo(map)
               .bindPopup("<b>" + b.name + "</b><br>" + b.mi + " mi rowed, " + b.rows + " rows logged<br>Next checkpoint: " + b.next);
           });
 
-          /* Boats view: center on the midpoint between the boats at a fixed
-             zoom 12. (Fitting bounds to two close points in this tall, narrow
-             panel framed badly on phones: boats shoved to an edge, name pills
-             clipped. At zoom 12 the boats sit about 82px apart, centered, with
-             both pills fully inside the frame; verified by projection.) */
-          var boatsCenter = L.latLngBounds(D.boats.map(function(b){ return [b.lat, b.lng]; })).getCenter();
-          function showBoats(){ map.setView(boatsCenter, 12); }
+          /* Boats view: center on the midpoint between the SELECTED track's
+             two boat positions, at the largest zoom (12 at most) that frames
+             both name pills inside the panel. The v39 fixed zoom 12 was set
+             when the boats sat about 82px apart; they have since rowed to
+             about 466px apart at zoom 12 on the shared stem, so the fixed
+             zoom could no longer show both boats at once, exactly the
+             revisit the v39 note foresaw. The zoom now steps down until
+             both pills fit with margin (11 on the stem tracks today; New
+             York City's boats sit closer on that track and still frame at
+             12). Pill extents per the .boat-tag geometry: Gayle's pill
+             reaches 67px left of her dot and 17px right, Bryon's 17px left
+             and 67px right, both 15px up and down (84px conservative pill
+             width, as in the v39 verification). Limits below keep the pills
+             at least 10px inside a 320px-wide, 360px-tall panel. Verified
+             by Web Mercator projection; see the race tracker. */
+          function showBoats(){
+            var dest = DESTINATIONS[currentDest];
+            var pts = [dest.boats.Gayle, dest.boats.Bryon];
+            var center = L.latLngBounds(pts).getCenter();
+            function px(p, z){
+              var s = 256 * Math.pow(2, z);
+              var sn = Math.sin(p[0] * Math.PI / 180);
+              return [(p[1] + 180) / 360 * s,
+                      (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * s];
+            }
+            var z = 12;
+            while(z > 4){
+              var c = px([center.lat, center.lng], z);
+              var g = px(pts[0], z), b = px(pts[1], z);
+              var minX = Math.min(g[0] - 67, b[0] - 17) - c[0];
+              var maxX = Math.max(g[0] + 17, b[0] + 67) - c[0];
+              var minY = Math.min(g[1], b[1]) - 15 - c[1];
+              var maxY = Math.max(g[1], b[1]) + 15 - c[1];
+              if(minX >= -150 && maxX <= 150 && minY >= -170 && maxY <= 170) break;
+              z--;
+            }
+            map.setView(center, z);
+          }
           setDestination("shanghai");
           showBoats();
           document.getElementById("raceMapAll").addEventListener("click", function(){ map.fitBounds(destBounds, {padding:[24,24]}); });
