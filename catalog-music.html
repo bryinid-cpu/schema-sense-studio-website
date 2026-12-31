@@ -59,19 +59,8 @@
   .subhead{display:flex;align-items:center;gap:14px;margin:38px 0 6px}
   .subhead h3{font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase}
   .subhead .line{flex:1;height:1px;background:var(--line-soft)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:18px}
-  .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
-  .card .art{aspect-ratio:16/10;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border-bottom:1px solid var(--line-soft)}
-  .card .art img{max-height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:8px}
-  .card .art .tile-name{color:var(--ink);font-weight:900;font-size:1.55rem;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}
-  .card .art .tile-name .sense{background:var(--sweep);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .card .art .tile-sub{display:block;margin-top:8px;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
-  .card .cc{padding:22px 22px 24px;display:flex;flex-direction:column;gap:11px;flex:1}
-  .card h3{font-size:1.28rem}
-  .card p{margin:0}
   .meta{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
   .price{color:var(--ink);font-weight:800;font-size:1.05rem}
-  .card .btn{margin-top:auto;justify-content:center;text-align:center}
   .pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid}
   .pill i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
   .pill.avail{color:#7ee787;border-color:rgba(126,231,135,.45);background:rgba(46,160,67,.12)}
@@ -82,7 +71,24 @@
   .empty p{margin:0}
   footer{padding:64px 0 44px;text-align:center}
   footer .bluemark{width:30px;height:30px;margin:0 auto 12px;display:block}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}section{padding:48px 0 4px}}
+
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+  .chip{display:inline-flex;align-items:center;text-decoration:none;font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:rgba(110,165,255,.08)}
+  .chip:hover{background:rgba(110,165,255,.16)}
+  .rows{margin-top:14px;border-top:1px solid var(--line-soft)}
+  .row{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
+  .ricon{flex:none;width:72px;height:72px;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
+  .ricon img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+  .ricon .tile-name{color:var(--ink);font-weight:900;font-size:.78rem;line-height:1.15;text-transform:uppercase}
+  .ricon .tile-name .sense{background:var(--sweep);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .rhead h3{font-size:1.12rem}
+  .rbody p{margin:0}
+  .rdesc{font-size:.98rem;line-height:1.5}
+  .ract{flex:none;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .ract .btn{justify-content:center;text-align:center;padding:11px 18px;font-size:.74rem}
+  @media (max-width:640px){.row{flex-wrap:wrap}.ricon{width:56px;height:56px}.rbody{flex:1 1 calc(100% - 72px)}.ract{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.ract .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -112,50 +118,48 @@
 
 <main class="wrap">
 <p style="margin:26px 0 0"><a class="btn small" href="catalog.html">Back to Product Catalog</a></p>
+<div class="chips"><a class="chip" href="#available">Available Now (2)</a><a class="chip" href="#coming-soon">Coming Soon (1)</a><a class="chip" href="catalog.html">Back to Product Catalog</a></div>
 
 <section id="music">
     <p class="label">Music Sense</p>
     <h2>Music</h2>
     <p class="lede">Songs and lyrics are part of the founding mix. The studio is a musician's workshop too, and its music is published under the same name and the same standard as the software.</p>
 
-    <div class="subhead"><h3>Available Now</h3><div class="line"></div></div>
-    <div class="grid">
+    <div class="subhead" id="available"><h3>Available Now</h3><div class="line"></div></div>
+    <div class="rows">
 
-      <article class="card">
-        <div class="art"><div><span class="tile-name">Cast My <span class="sense">Anxiety</span></span><span class="tile-sub">Worship &middot; On Spotify</span></div></div>
-        <div class="cc">
-          <span class="pill avail"><i></i>Available Now</span>
-          <h3>Cast My Anxiety</h3>
-          <p>A worship release from the studio, streaming on Spotify now. Written from the same place the books come from: hand what you were never meant to carry over to the One who can carry it.</p>
+      <article class="row">
+        <div class="ricon"><span class="tile-name">Cast My <span class="sense">Anxiety</span></span></div>
+        <div class="rbody">
+          <div class="rhead"><h3>Cast My Anxiety</h3> <span class="pill avail"><i></i>Available Now</span></div>
+          <p class="rdesc">A worship release from the studio, streaming on Spotify now. Written from the same place the books come from: hand what you were never meant to carry over to the One who can carry it.</p>
           <p class="meta">Album &middot; Worship music &middot; Spotify</p>
           <p class="price">Streaming on Spotify</p>
-          <a class="btn primary" href="https://open.spotify.com/album/47RG5FvSOI9hpDrwbinjYI" target="_blank" rel="noopener">Listen on Spotify</a>
         </div>
+        <div class="ract"><a class="btn primary" href="https://open.spotify.com/album/47RG5FvSOI9hpDrwbinjYI" target="_blank" rel="noopener">Listen on Spotify</a></div>
       </article>
 
-      <article class="card">
-        <div class="art"><div><span class="tile-name">Time For <span class="sense">Something New</span></span><span class="tile-sub">A Gift Song</span></div></div>
-        <div class="cc">
-          <span class="pill free"><i></i>Free</span>
-          <h3>Time For Something New</h3>
-          <p>A song from this workshop about getting on a roll, one day at a time: working daily, keeping the faith, and letting something new take shape. It is the studio's gift song for visitors, free to listen to and download. It also appears as a song inside Success Beyond The Label.</p>
+      <article class="row">
+        <div class="ricon"><span class="tile-name">Time For <span class="sense">Something New</span></span></div>
+        <div class="rbody">
+          <div class="rhead"><h3>Time For Something New</h3> <span class="pill free"><i></i>Free</span></div>
+          <p class="rdesc">A song from this workshop about getting on a roll, one day at a time: working daily, keeping the faith, and letting something new take shape.</p>
           <p class="meta">Song &middot; Free listen and download</p>
           <p class="price">Free</p>
-          <a class="btn primary" href="assets/time-for-something-new.mp3">Listen / Download the Song</a>
         </div>
+        <div class="ract"><a class="btn primary" href="assets/time-for-something-new.mp3">Listen / Download the Song</a></div>
       </article>
 
     </div>
 
-    <div class="subhead"><h3>Coming Soon</h3><div class="line"></div></div>
-    <div class="grid">
+    <div class="subhead" id="coming-soon"><h3>Coming Soon</h3><div class="line"></div></div>
+    <div class="rows">
 
-      <article class="card">
-        <div class="art"><div><span class="tile-name">More Songs From <span class="sense">The Workshop</span></span><span class="tile-sub">Music Sense</span></div></div>
-        <div class="cc">
-          <span class="pill soon"><i></i>Coming Soon</span>
-          <h3>More Songs From the Workshop</h3>
-          <p>More of Bryon's songs are written and on their way, including Mistakes Are Made and Release The Reins, which appear as songs inside Success Beyond The Label. Studio songs are published to the same standard as the software. When a song releases, its real listening link will appear here. No link is listed yet, because no release is live yet.</p>
+      <article class="row">
+        <div class="ricon"><span class="tile-name">More Songs From <span class="sense">The Workshop</span></span></div>
+        <div class="rbody">
+          <div class="rhead"><h3>More Songs From the Workshop</h3> <span class="pill soon"><i></i>Coming Soon</span></div>
+          <p class="rdesc">More of Bryon's songs are written and on their way, including Mistakes Are Made and Release The Reins, which appear as songs inside Success Beyond The Label.</p>
           <p class="meta">Songs &middot; Written, releases to come</p>
         </div>
       </article>
