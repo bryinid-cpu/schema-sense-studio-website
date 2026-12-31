@@ -77,9 +77,10 @@
   .chip:hover{background:rgba(110,165,255,.16)}
   .rows{margin-top:14px;border-top:1px solid var(--line-soft)}
   .row{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
-  .ricon{flex:none;width:72px;height:72px;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
+  .ricon{flex:none;width:80px;height:80px;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
   .ricon img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-  .ricon .tile-name{color:var(--ink);font-weight:900;font-size:.78rem;line-height:1.15;text-transform:uppercase}
+  .ricon .tile-name{color:var(--ink);font-weight:900;font-size:.8rem;line-height:1.15;text-transform:uppercase;display:block}
+  .ricon .tile-sub{display:block;margin-top:4px;color:var(--muted);font-size:.5rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
   .ricon .tile-name .sense{background:var(--sweep);-webkit-background-clip:text;background-clip:text;color:transparent}
   .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
   .rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -88,7 +89,7 @@
   .rdesc{font-size:.98rem;line-height:1.5}
   .ract{flex:none;display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .ract .btn{justify-content:center;text-align:center;padding:11px 18px;font-size:.74rem}
-  @media (max-width:640px){.row{flex-wrap:wrap}.ricon{width:56px;height:56px}.rbody{flex:1 1 calc(100% - 72px)}.ract{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.ract .btn{flex:1}}
+  @media (max-width:640px){.row{flex-wrap:wrap}.ricon{width:64px;height:64px}.rbody{flex:1 1 calc(100% - 80px)}.ract{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.ract .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
     <div class="rows">
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">Options <span class="sense">Basics</span></span></div>
+        <div class="ricon"><span><span class="tile-name">Options <span class="sense">Basics</span></span><span class="tile-sub">Free PDF Guide</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>Options Basics</h3> <span class="pill free"><i></i>Free</span></div>
           <p class="rdesc">Learn it before you trade it. A practical, plain-language guide to options trading, written from real trades and real lessons.</p>
@@ -139,7 +140,7 @@
       </article>
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">The Wheel <span class="sense">Strategy</span></span></div>
+        <div class="ricon"><span><span class="tile-name">The Wheel <span class="sense">Strategy</span></span><span class="tile-sub">Free PDF Guide</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>The Wheel Strategy</h3> <span class="pill free"><i></i>Free</span></div>
           <p class="rdesc">The companion guide to Options Basics: the wheel strategy explained in plain language, from real trades and real lessons, the same strategy Simu Sense lets you rehearse and Wheel Sense is being built to run.</p>
@@ -150,7 +151,7 @@
       </article>
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">Time For <span class="sense">Something New</span></span></div>
+        <div class="ricon"><span><span class="tile-name">Time For <span class="sense">Something New</span></span><span class="tile-sub">A Gift Song</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>Time For Something New</h3> <span class="pill free"><i></i>Free</span></div>
           <p class="rdesc">A song from this workshop about getting on a roll, one day at a time: working daily, keeping the faith, and letting something new take shape.</p>

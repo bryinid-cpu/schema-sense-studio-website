@@ -77,9 +77,10 @@
   .chip:hover{background:rgba(110,165,255,.16)}
   .rows{margin-top:14px;border-top:1px solid var(--line-soft)}
   .row{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
-  .ricon{flex:none;width:72px;height:72px;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
+  .ricon{flex:none;width:80px;height:80px;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#0a2a5b 0%,var(--panel-2) 55%,#050a14 100%);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden}
   .ricon img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-  .ricon .tile-name{color:var(--ink);font-weight:900;font-size:.78rem;line-height:1.15;text-transform:uppercase}
+  .ricon .tile-name{color:var(--ink);font-weight:900;font-size:.8rem;line-height:1.15;text-transform:uppercase;display:block}
+  .ricon .tile-sub{display:block;margin-top:4px;color:var(--muted);font-size:.5rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
   .ricon .tile-name .sense{background:var(--sweep);-webkit-background-clip:text;background-clip:text;color:transparent}
   .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
   .rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -88,7 +89,7 @@
   .rdesc{font-size:.98rem;line-height:1.5}
   .ract{flex:none;display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .ract .btn{justify-content:center;text-align:center;padding:11px 18px;font-size:.74rem}
-  @media (max-width:640px){.row{flex-wrap:wrap}.ricon{width:56px;height:56px}.rbody{flex:1 1 calc(100% - 72px)}.ract{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.ract .btn{flex:1}}
+  @media (max-width:640px){.row{flex-wrap:wrap}.ricon{width:64px;height:64px}.rbody{flex:1 1 calc(100% - 80px)}.ract{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.ract .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -156,7 +157,7 @@
     <div class="rows">
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">Success Beyond <span class="sense">The Label</span></span></div>
+        <div class="ricon"><span><span class="tile-name">Success Beyond <span class="sense">The Label</span></span><span class="tile-sub">Faith, Focus and Fortitude</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>Success Beyond The Label</h3> <span class="pill soon"><i></i>Coming Soon</span></div>
           <p class="rdesc">Subtitle: Faith, Focus and Fortitude. A book built from a real life and a real career: how a brain that runs many threads at once can still build, finish, and succeed, and how faith carries the whole thing.</p>
@@ -165,7 +166,7 @@
       </article>
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">Oh <span class="sense">Snap!</span></span></div>
+        <div class="ricon"><span><span class="tile-name">Oh <span class="sense">Snap!</span></span><span class="tile-sub">Book 3</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>Oh Snap! Book 3</h3> <span class="pill soon"><i></i>Coming Soon</span></div>
           <p class="rdesc">The next book in the Oh Snap! series. Chuck and Becky's story continues, and someone they saved steps into the story in her own right.</p>
@@ -174,7 +175,7 @@
       </article>
 
       <article class="row">
-        <div class="ricon"><span class="tile-name">AI + ADHD = <span class="sense">Brain&sup2;</span></span></div>
+        <div class="ricon"><span><span class="tile-name">AI + ADHD = <span class="sense">Brain&sup2;</span></span><span class="tile-sub">From Collapsing to Thriving</span></span></div>
         <div class="rbody">
           <div class="rhead"><h3>AI + ADHD = Brain&sup2;</h3> <span class="pill soon"><i></i>Coming Soon</span></div>
           <p class="rdesc">Subtitle: From Collapsing to Thriving: The Deeper Solution for Idea Overload. A builder's book about taking the best of everything around us and making it better: standing on giants, then creating past borrowing.</p>
