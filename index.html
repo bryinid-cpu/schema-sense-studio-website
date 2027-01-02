@@ -36,12 +36,13 @@ p{margin:0 0 12px}
 .gnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:900;font-size:1rem;white-space:nowrap;text-decoration:none;min-height:48px}
 .gnav .brand .mark{width:32px;height:32px;flex:0 0 32px}
 .gnav .brand .s{color:var(--accent-text)}
-.hero nav{display:flex;gap:2px;margin:4px 0 16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
-.hero nav>a,.hero summary{color:var(--body);font-weight:700;font-size:1rem;padding:10px 15px;min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none;text-decoration:none;border-radius:999px}
-.hero nav>a:hover,.hero summary:hover{color:var(--ink)}
+.hero nav{display:flex;gap:2px;margin:4px 0 16px;align-items:center;background:var(--surface);border:1px solid var(--border-strong);border-radius:999px;padding:4px 2px;box-shadow:inset 0 1px 4px rgba(0,0,0,.35)}
+html[data-theme="light"] .hero nav{box-shadow:inset 0 1px 4px rgba(12,20,36,.14)}
+.hero nav>a,.hero summary{color:var(--ink);font-weight:800;font-size:18px;letter-spacing:0;padding:12px 15px;min-height:52px;display:flex;align-items:center;cursor:pointer;list-style:none;text-decoration:none;border-radius:999px}
+.hero nav>a:not(.cur):hover,.hero summary:hover{color:var(--ink);background:var(--raised)}
 .hero summary::-webkit-details-marker{display:none}
-.hero summary::after{content:"\25BE";margin-left:5px;color:var(--muted)}
-.hero .cur{color:var(--ink);background:var(--raised);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero summary::after{content:"\25BE";margin-left:5px;color:currentColor}
+.hero .cur{color:#05080E;background:var(--grad);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 html[data-theme="light"] .hero .cur{box-shadow:0 2px 8px rgba(12,20,36,.18)}
 .hero details{position:relative}
 .hero .doors{position:absolute;right:0;top:calc(100% + 12px);background:var(--raised);border:1px solid var(--border-strong);border-radius:14px;min-width:230px;padding:6px;z-index:60;box-shadow:0 16px 36px rgba(0,0,0,.40)}
@@ -49,7 +50,7 @@ html[data-theme="light"] .hero .doors{box-shadow:0 16px 32px rgba(12,20,36,.16)}
 .hero .doors a{display:flex;padding:12px;font-size:1rem;color:var(--body);font-weight:700;border-radius:10px;min-height:48px;align-items:center;text-decoration:none}
 .hero .doors a:hover,.hero .doors a:active{background:var(--surface)}
 .hero .doors a.cur{color:var(--ink);background-color:var(--surface)}
-@media(max-width:600px){.gnav .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}.gnav .brand{order:1}.gnav .in>.theme-toggle{order:2;margin-left:auto}.hero nav{width:100%}.hero nav>*{flex:1 1 0;min-width:0}.hero nav>a,.hero summary{justify-content:center;text-align:center;padding:10px 0}.hero details{display:flex}.hero summary{flex:1}.hero .doors{left:0;right:auto}}
+@media(max-width:600px){.gnav .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}.gnav .brand{order:1}.gnav .in>.theme-toggle{order:2;margin-left:auto}.hero nav{width:100%}.hero nav>*{flex:1 1 0;min-width:0}.hero nav>a,.hero summary{justify-content:center;text-align:center;padding:12px 0}.hero details{display:flex}.hero summary{flex:1}.hero .doors{left:0;right:auto}}
 @media(max-width:470px){.hero nav>a.home-link{display:none}}
 .hero{padding:21px 0 8px}
 .hero h1{margin:10px 0}
