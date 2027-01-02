@@ -43,7 +43,7 @@
             leaderGoogleMaps: "https://www.google.com/maps?q=44.246,-116.988",
             boats: [
               {name:"Gayle", cls:"gayle", color:"#f2b04a", lat:44.246, lng:-116.988, mi:"49.63", rows:22, next:"Hells Canyon, about 120.4 mi ahead"},
-              {name:"Bryon", cls:"", color:"#3d94f5", lat:44.077, lng:-116.949, mi:"32.92", rows:21, next:"Hells Canyon, about 137.1 mi ahead"}
+              {name:"Bryon", cls:"", color:"#3d94f5", lat:44.094, lng:-116.945, mi:"34.75", rows:22, next:"Hells Canyon, about 135.3 mi ahead"}
             ],
             /* Payette River channel, Washington Ave bridge to the Snake confluence:
                the FULL OSM channel geometry, every vertex (ways 24446033 + 24445983 +
@@ -5324,8 +5324,8 @@
               totalLabel: "8,385",
               totalText: "8,385 mi (13,494 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and across the Pacific Ocean to Shanghai, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5355,8 +5355,8 @@
                  shipped line), then columbiaSouthChannel, then the Deschutes
                  from its mouth node to Bend. */
               stemPoints: 2735,
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5386,8 +5386,8 @@
                  mouth), then the Chelan River up to the lake outlet, then
                  the lake's lower reach to Chelan. */
               stemPoints: 2600,
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.70900, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5410,8 +5410,8 @@
               totalLabel: "1,828",
               totalText: "1,828 mi (2,942 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers and down the Pacific coast to San Diego, California, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5435,8 +5435,8 @@
               totalLabel: "6,912.3",
               totalText: "6,912.3 mi (11,124 km) of river, canal, and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, down the Pacific coast, through the Panama Canal, and across the Caribbean to Fort Lauderdale, Florida, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5465,8 +5465,8 @@
               totalLabel: "5,360.8",
               totalText: "5,360.8 mi (8,627 km) of river and ocean",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, down the Payette, Snake, and Columbia rivers, then north up the Pacific coast, through the Bering Strait, and across the Arctic Ocean to the North Pole, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 137.1 mi ahead" },
-              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Hells Canyon, about 120.4 mi ahead", Bryon: "Hells Canyon, about 135.3 mi ahead" },
+              boats: { Gayle: [44.24606, -116.98786], Bryon: [44.09355, -116.94512] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
@@ -5493,8 +5493,8 @@
               totalLabel: "4,682.5",
               totalText: "4,682.5 mi (7,536 km) of river and lake",
               ariaLabel: "Interactive map of the rowing route from Emmett, Idaho, up the Snake River, across Two Ocean Pass, down the Yellowstone, Missouri, Mississippi, Illinois, and Hudson rivers and across the Great Lakes and the Erie Canal to New York City, with milestone markers and both boats on the Payette River",
-              next: { Gayle: "Twin Falls, about 231.3 mi ahead", Bryon: "Snake River junction, about 1.5 mi ahead" },
-              boats: { Gayle: [43.93637, -116.96864], Bryon: [44.07742, -116.94933] },
+              next: { Gayle: "Twin Falls, about 231.3 mi ahead", Bryon: "Twin Falls, about 246.2 mi ahead" },
+              boats: { Gayle: [43.93637, -116.96864], Bryon: [44.09152, -116.95911] },
               milestones: [
                 {name:"Letha", miles:"8", lat:43.89052, lng:-116.61928, note:"First town marker on the Payette."},
                 {name:"Falk Bridge", miles:"15", lat:43.94899, lng:-116.709, note:"Boat ramp east of New Plymouth on SH 52."},
