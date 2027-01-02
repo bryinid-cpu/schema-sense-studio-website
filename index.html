@@ -37,18 +37,23 @@ p{margin:0 0 12px}
 .gnav .brand .mark{width:32px;height:32px;flex:0 0 32px}
 .gnav .brand .s{color:var(--accent-text)}
 @media(max-width:600px){.gnav .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}.gnav .brand{order:1}.gnav .in>.theme-toggle{order:2;margin-left:auto}}
-.hero .cascade{margin:12px 0 18px}
-.hero .cascade a.step,.hero .cascade summary{display:flex;align-items:center;min-height:52px;width:fit-content;color:var(--ink);font-weight:800;font-size:28px;letter-spacing:0;line-height:1.2;text-decoration:none;cursor:pointer;list-style:none}
-.hero .cascade summary::-webkit-details-marker{display:none}
-.hero .cascade summary::after{content:"\25BE";margin-left:8px;color:currentColor;font-size:.72em}
-.hero .cascade .s1{margin-left:0}
-.hero .cascade .s2{margin-left:32%}
-.hero .cascade .s3{margin-left:12%}
-.hero .cascade .s4{margin-left:30%}
-.hero .cascade a.step:hover,.hero .cascade a.step:focus-visible,.hero .cascade summary:hover,.hero .cascade summary:focus-visible{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .cascade .doors{margin:2px 0 8px 12%}
-.hero .cascade .doors a{display:flex;align-items:center;min-height:44px;padding:5px 0;font-size:20px;font-weight:700;color:var(--body);text-decoration:none}
-.hero .cascade .doors a:hover,.hero .cascade .doors a:focus-visible{color:var(--ink)}
+.hero .twocol{display:grid;grid-template-columns:max-content 24px max-content;column-gap:14px;row-gap:4px;justify-content:center;justify-items:start;margin:12px 0 18px}
+.hero .twocol a.w{display:flex;align-items:center;min-height:52px;color:var(--ink);font-weight:800;font-size:28px;letter-spacing:0;line-height:1.2;text-decoration:none}
+.hero .twocol .c1{grid-row:1;grid-column:1}
+.hero .twocol .c3{grid-row:1;grid-column:3}
+.hero .twocol .dot{display:flex;align-items:center;justify-content:center;justify-self:center;font-size:15px;font-weight:800;color:#17C3A5}
+.hero .twocol .dot.r1{grid-row:1;grid-column:2}
+.hero .twocol .dot.r2{grid-row:2;grid-column:2;align-self:start;height:52px}
+.hero .twocol .ct{grid-row:2;grid-column:3;align-self:start}
+.hero .twocol .dwrap{grid-row:2;grid-column:1/-1}
+.hero .twocol summary{display:flex;align-items:center;width:fit-content;min-height:52px;color:var(--ink);font-weight:800;font-size:28px;letter-spacing:0;line-height:1.2;cursor:pointer;list-style:none}
+.hero .twocol summary::-webkit-details-marker{display:none}
+.hero .twocol summary::after{content:"\25BE";margin-left:8px;color:currentColor;font-size:.72em}
+.hero .twocol a.w:hover,.hero .twocol a.w:focus-visible,.hero .twocol summary:hover,.hero .twocol summary:focus-visible{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .twocol .doors{margin:6px 0 4px}
+.hero .twocol .doors a{display:flex;align-items:center;min-height:44px;padding:5px 0;font-size:20px;font-weight:700;color:var(--body);text-decoration:none}
+.hero .twocol .doors a:hover,.hero .twocol .doors a:focus-visible{color:var(--ink)}
+html[data-theme="light"] .hero .twocol .dot{color:#0D6E66}
 .hero{padding:21px 0 8px}
 .hero h1{margin:10px 0}
 .hero p{margin:8px 0;max-width:62ch}
@@ -303,10 +308,11 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <main class="wrap">
 <div class="hero">
   <img class="main-logo" src="assets/schema-sense-studio-logo.webp" alt="Schema Sense Studio: going through life, making sense."/>
-  <nav class="cascade" aria-label="Site">
-    <a class="step s1" href="catalog.html">Catalog</a>
-    <a class="step s2" href="founder.html">Founder</a>
-    <details class="step s3"><summary>Doors</summary><div class="doors">
+  <nav class="twocol" aria-label="Site">
+    <a class="w c1" href="catalog.html">Catalog</a>
+    <span class="dot r1" aria-hidden="true">•</span>
+    <a class="w c3" href="founder.html">Founder</a>
+    <details class="dwrap"><summary>Doors</summary><div class="doors">
       <a href="app-sense.html"><svg class="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>App Sense</a>
       <a href="written-sense.html"><svg class="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Written Sense</a>
       <a href="digi-sense.html"><svg class="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M10.2 9.3l5 2.7-5 2.7z"/></svg>Digi Sense</a>
@@ -314,7 +320,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
       <a href="game-sense.html"><svg class="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.4" fill="currentColor" stroke="none"/></svg>Game Sense</a>
       <a href="science-sense.html"><svg class="ic-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 2.5h7"/><path d="M10 2.5v5.8L4.6 18a2 2 0 0 0 1.8 3h11.2a2 2 0 0 0 1.8-3L14 8.3V2.5"/><path d="M7.2 15h9.6"/></svg>Science Sense</a>
     </div></details>
-    <a class="step s4" href="#contact">Contact</a>
+    <span class="dot r2" aria-hidden="true">•</span>
+    <a class="w ct" href="#contact">Contact</a>
   </nav>
   <p class="label">Emmett, Idaho &middot; Est. 2026</p>
   <h1>Complicated things, <span class="grad">made to make sense.</span></h1>
