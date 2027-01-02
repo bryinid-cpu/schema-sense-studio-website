@@ -32,24 +32,25 @@ p{margin:0 0 12px}
 .label{color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
 .gnav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
 .gnav .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-height:64px}
+.gnav .in{justify-content:flex-end}
 .gnav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:900;font-size:1rem;white-space:nowrap;text-decoration:none;min-height:48px}
 .gnav .brand .mark{width:32px;height:32px;flex:0 0 32px}
 .gnav .brand .s{color:var(--accent-text)}
-.gnav nav{display:flex;gap:2px;margin-left:auto;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
-.gnav nav>a,.gnav summary{color:var(--body);font-weight:700;font-size:1rem;padding:10px 15px;min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none;text-decoration:none;border-radius:999px}
-.gnav nav>a:hover,.gnav summary:hover{color:var(--ink)}
-.gnav summary::-webkit-details-marker{display:none}
-.gnav summary::after{content:"\25BE";margin-left:5px;color:var(--muted)}
-.gnav .cur{color:var(--ink);background:var(--raised);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-html[data-theme="light"] .gnav .cur{box-shadow:0 2px 8px rgba(12,20,36,.18)}
-.gnav details{position:relative}
-.gnav .doors{position:absolute;right:0;top:calc(100% + 12px);background:var(--raised);border:1px solid var(--border-strong);border-radius:14px;min-width:230px;padding:6px;z-index:60;box-shadow:0 16px 36px rgba(0,0,0,.40)}
-html[data-theme="light"] .gnav .doors{box-shadow:0 16px 32px rgba(12,20,36,.16)}
-.gnav .doors a{display:flex;padding:12px;font-size:1rem;color:var(--body);font-weight:700;border-radius:10px;min-height:48px;align-items:center;text-decoration:none}
-.gnav .doors a:hover,.gnav .doors a:active{background:var(--surface)}
-.gnav .doors a.cur{color:var(--ink);background-color:var(--surface)}
-@media(max-width:600px){.gnav .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}.gnav .brand{order:1}.gnav .in>.theme-toggle{order:2;margin-left:auto}.gnav nav{order:3;width:100%;margin-left:0}.gnav nav>*{flex:1 1 0;min-width:0}.gnav nav>a,.gnav summary{justify-content:center;text-align:center;padding:10px 0}.gnav details{display:flex}.gnav summary{flex:1}.gnav .doors{left:0;right:auto}}
-@media(max-width:470px){.gnav nav>a.home-link{display:none}}
+.hero nav{display:flex;gap:2px;margin:4px 0 16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px}
+.hero nav>a,.hero summary{color:var(--body);font-weight:700;font-size:1rem;padding:10px 15px;min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none;text-decoration:none;border-radius:999px}
+.hero nav>a:hover,.hero summary:hover{color:var(--ink)}
+.hero summary::-webkit-details-marker{display:none}
+.hero summary::after{content:"\25BE";margin-left:5px;color:var(--muted)}
+.hero .cur{color:var(--ink);background:var(--raised);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+html[data-theme="light"] .hero .cur{box-shadow:0 2px 8px rgba(12,20,36,.18)}
+.hero details{position:relative}
+.hero .doors{position:absolute;right:0;top:calc(100% + 12px);background:var(--raised);border:1px solid var(--border-strong);border-radius:14px;min-width:230px;padding:6px;z-index:60;box-shadow:0 16px 36px rgba(0,0,0,.40)}
+html[data-theme="light"] .hero .doors{box-shadow:0 16px 32px rgba(12,20,36,.16)}
+.hero .doors a{display:flex;padding:12px;font-size:1rem;color:var(--body);font-weight:700;border-radius:10px;min-height:48px;align-items:center;text-decoration:none}
+.hero .doors a:hover,.hero .doors a:active{background:var(--surface)}
+.hero .doors a.cur{color:var(--ink);background-color:var(--surface)}
+@media(max-width:600px){.gnav .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}.gnav .brand{order:1}.gnav .in>.theme-toggle{order:2;margin-left:auto}.hero nav{width:100%}.hero nav>*{flex:1 1 0;min-width:0}.hero nav>a,.hero summary{justify-content:center;text-align:center;padding:10px 0}.hero details{display:flex}.hero summary{flex:1}.hero .doors{left:0;right:auto}}
+@media(max-width:470px){.hero nav>a.home-link{display:none}}
 .hero{padding:21px 0 8px}
 .hero h1{margin:10px 0}
 .hero p{margin:8px 0;max-width:62ch}
@@ -79,7 +80,7 @@ html[data-theme="light"] .gnav .doors{box-shadow:0 16px 32px rgba(12,20,36,.16)}
 .ic-badge{position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;color:var(--accent-text)}
 .ic-badge svg{width:15px;height:15px}
 svg.ic-in{width:18px;height:18px;flex:0 0 auto;margin-right:8px}
-.gnav .doors a svg.ic-in{width:20px;height:20px;margin-right:10px;color:var(--accent-text)}
+.hero .doors a svg.ic-in{width:20px;height:20px;margin-right:10px;color:var(--accent-text)}
 .irow .tx{flex:1;min-width:0}
 .irow .tx h3{font-size:1.1875rem;display:inline}
 .irow .tx .desc{margin:4px 0 0;font-size:.9375rem}
@@ -299,7 +300,11 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /></head>
 <body>
 <header class="gnav"><div class="in">
-  <a class="brand" href="index.html" aria-label="Schema Sense Studio"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#071018"/><circle cx="24" cy="24" r="18" fill="none" stroke="#2E7FE8" stroke-width="3.5" stroke-dasharray="88 26" stroke-linecap="round"/><text x="24" y="32" text-anchor="middle" font-family="Arial" font-size="20" font-weight="900" fill="#8EC9FF">S</text></svg></a>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">Light</button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <img class="main-logo" src="assets/schema-sense-studio-logo.webp" alt="Schema Sense Studio: going through life, making sense."/>
   <nav>
     <a href="index.html" class="home-link cur">Home</a>
     <a href="catalog.html">Catalog</a>
@@ -314,11 +319,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
     <a href="founder.html">Founder</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">Light</button>
-</div></header>
-<main class="wrap">
-<div class="hero">
-  <img class="main-logo" src="assets/schema-sense-studio-logo.webp" alt="Schema Sense Studio: going through life, making sense."/>
   <p class="label">Emmett, Idaho &middot; Est. 2026</p>
   <h1>Complicated things, <span class="grad">made to make sense.</span></h1>
   <p><strong>Schema Sense Studio</strong> is an independent software and creative studio in <strong>Emmett, Idaho</strong>. It builds the <strong>Sense family of apps</strong>, tools that help people make sense of trading, money, knowledge, and daily life. It also publishes the books, music, and games that come out of the same workshop, and makes physical things on the shop bench: character lamps, 3D-printed pieces, and engraved work, all built by hand.</p>
